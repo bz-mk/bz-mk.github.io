@@ -303,6 +303,8 @@
   .done-actions .btn--ghost{font-size:13px}
   .form-err{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--red-bg);border:1px solid #F5C2C2;color:var(--red-ink);font-size:12.5px;line-height:1.55;font-weight:600;word-break:keep-all}
   .form-err .btn--sm{margin-top:9px}
+  .done-warn{margin-top:14px;padding:11px 12px;border-radius:12px;background:#FFF7E6;border:1px solid #F0D9A8;color:#7A5600;font-size:12.5px;line-height:1.55;font-weight:600;word-break:keep-all;text-align:left}
+  .done-warn__acts{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
   .btn--sm{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:38px;padding:0 13px;border-radius:10px;background:#fff;border:1.5px solid #E6C4C4;color:var(--red-ink);font-size:12px;font-weight:800;box-shadow:none}
   .mode-note.is-info{background:#EEF4FF;border-color:#D7E3FA;color:#26436F}
 
@@ -428,7 +430,7 @@
   <section class="res" id="screenDone" hidden aria-labelledby="doneTitle">
     <div class="done-card">
       <span class="done-ico" aria-hidden="true">✓</span>
-      <h2 id="doneTitle">실측 요청이 접수되었습니다</h2>
+      <h2 id="doneTitle">실측 요청이 등록되었습니다</h2>
       <p class="done-lead">약 <b>3~5분 내</b>로 실제 네이버·쿠팡 경쟁사 TOP 5 및 미팅 리포트가 전달됩니다.</p>
       <div class="done-sum">
         <div class="done-sum__row"><span class="done-sum__k">브랜드</span><span class="done-sum__v" id="doneBrand">—</span></div>
@@ -444,6 +446,13 @@
       <div class="done-actions">
         <button class="btn btn--green" id="addBtn" type="button">다른 키워드 바로 추가하기</button>
         <button class="btn btn--ghost" id="copyReqBtn" type="button">접수 내용 복사</button>
+      </div>
+      <div class="done-warn" id="doneWarn" hidden role="status">
+        <span id="doneWarnTxt">전송이 지연되고 있습니다. 잠시 후 다시 누르거나 아래 요청 문구를 복사해 주세요.</span>
+        <div class="done-warn__acts">
+          <button class="btn--sm" id="doneRetryBtn" type="button">다시 전송</button>
+          <button class="btn--sm" id="doneCopyBtn" type="button">요청 문구 복사</button>
+        </div>
       </div>
     </div>
 
@@ -995,12 +1004,24 @@
     return lines.join('\n');
   }
 
+  var REQUEST_TIMEOUT_MS = 12000;
+
   function postFormSubmit(payload) {
     if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
-    return fetch(CONFIG.endpoint, {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = null;
+    var timeout = new Promise(function (resolve, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('timeout'));
+      }, REQUEST_TIMEOUT_MS);
+    });
+    var send = fetch(CONFIG.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      keepalive: true,
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       return res.json().then(function (json) {
         return { ok: res.ok, json: json };
@@ -1012,6 +1033,13 @@
       if (r.ok && success) return true;
       throw new Error('HTTP ' + (r.json && r.json.message ? r.json.message : 'error'));
     });
+    return Promise.race([send, timeout]).then(function (v) {
+      clearTimeout(timer);
+      return v;
+    }, function (e) {
+      clearTimeout(timer);
+      throw e;
+    });
   }
 
   function showFormError(msg) {
@@ -1022,28 +1050,42 @@
     $('formError').hidden = true;
   }
 
+  function setDoneWarn(on, msg) {
+    var box = $('doneWarn');
+    if (!box) return;
+    if (msg) $('doneWarnTxt').textContent = msg;
+    box.hidden = !on;
+    var retry = $('doneRetryBtn');
+    if (retry && on) { retry.disabled = false; retry.textContent = '다시 전송'; }
+  }
+
+  /* FormSubmit 전송은 완료 화면 뒤에서 조용히 실행한다. 실패·지연일 때만 하단에 안내 */
+  function sendInBackground(brand, keyword, memo) {
+    setDoneWarn(false);
+    var retry = $('doneRetryBtn');
+    if (retry) { retry.disabled = true; retry.textContent = '재전송 중…'; }
+    postFormSubmit(buildRequestPayload(brand, keyword, memo)).then(function () {
+      setDoneWarn(false);
+    }).catch(function () {
+      setDoneWarn(true, '전송이 지연되고 있습니다. 잠시 후 다시 누르거나 아래 요청 문구를 복사해 주세요.');
+    });
+  }
+
   function submitRequest(brand, keyword, memo) {
     if (state.submitting) return;
-    hideFormError();
     state.submitting = true;
+    hideFormError();
     state.lastRequest = { brand: brand, keyword: keyword, memo: memo };
+
+    /* 네트워크 응답을 기다리지 않고 즉시 접수 완료 화면으로 전환 */
+    pushHistory({ brand: brand, keyword: keyword, memo: memo, at: new Date().toISOString(), mode: 'request' });
+    showDone(brand, keyword, memo);
     var btn = $('submitBtn');
-    btn.disabled = true;
-    btn.textContent = '보내는 중…';
-    var finish = function () {
-      state.submitting = false;
-      btn.disabled = false;
-      btn.textContent = '실측 요청 보내기';
-    };
-    postFormSubmit(buildRequestPayload(brand, keyword, memo)).then(function () {
-      finish();
-      showDone(brand, keyword, memo);
-      pushHistory({ brand: brand, keyword: keyword, memo: memo, at: new Date().toISOString(), mode: 'request' });
-    }).catch(function (err) {
-      finish();
-      showFormError('전송에 실패했습니다' + (err && err.message ? ' (' + err.message + ')' : '') +
-        '. 잠시 후 다시 시도하거나, 아래 요청 문구를 복사해 카톡 ' + CONFIG.kakao + '으로 보내 주세요.');
-    });
+    btn.disabled = false;
+    btn.textContent = '실측 요청 보내기';
+    state.submitting = false;
+
+    sendInBackground(brand, keyword, memo);
   }
 
   function showDone(brand, keyword, memo) {
@@ -1291,6 +1333,7 @@
     $('screenResult').hidden = true;
     $('screenDone').hidden = true;
     $('screenInput').hidden = false;
+    setDoneWarn(false);
     if (!keepBrand) $('brandInput').value = '';
     $('keywordInput').value = '';
     $('memoInput').value = '';
@@ -1344,6 +1387,12 @@
       backToInput(true);
     });
     $('copyReqBtn').addEventListener('click', function () { copyText(currentRequestText(), '접수 내용을'); });
+    $('doneCopyBtn').addEventListener('click', function () { copyText(currentRequestText(), '요청 문구를'); });
+    $('doneRetryBtn').addEventListener('click', function () {
+      var r = state.lastRequest;
+      if (!r) return;
+      sendInBackground(r.brand || '', r.keyword || '', r.memo || '');
+    });
     $('errCopyBtn').addEventListener('click', function () { copyText(currentRequestText(), '요청 문구를'); });
 
     $('copyBtn').addEventListener('click', function () { copyText(kakaoText(), '카톡 요약을'); });
