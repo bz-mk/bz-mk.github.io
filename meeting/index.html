@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>미팅 전용 키워드 분석 | 바이와이즈</title>
+<title>미팅 전용 실측 요청 | 바이와이즈</title>
 <meta name="theme-color" content="#0B1730">
-<meta name="description" content="업체 미팅 현장 전용 키워드 분석 화면. 브랜드명+키워드를 넣으면 경쟁사 실명 대조·점유율 게이지·블로그 발행 가속도·병목 공략 포인트를 바로 보여줍니다.">
+<meta name="description" content="업체 미팅 현장 전용 실측 요청 화면. 브랜드명+키워드를 넣으면 네이버 쇼핑·쿠팡 자연노출 상위 10개와 블로그 발행량을 직접 실측해 경쟁사 실명 대조 리포트로 보내 드립니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -162,7 +162,6 @@
   .sec__no{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800}
   .sec__t{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
   .sec__tag{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:#71809A;background:#F1F4FA;border:1px solid #E7ECF5;padding:3px 7px;border-radius:6px}
-  .sec__tag.is-sample{color:var(--amber-ink);background:var(--amber-bg);border-color:#F6DEB4}
   .sec__sub{margin-top:6px;font-size:12px;line-height:1.5;color:#8A96AB;word-break:keep-all}
   .plat{display:flex;align-items:center;gap:7px;margin-top:14px}
   .plat:first-of-type{margin-top:12px}
@@ -249,7 +248,6 @@
   .actions .btn--print{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
   .actions .btn--new{background:#fff;color:#5A6883;border:1.5px solid var(--line);box-shadow:none;font-weight:800}
   .actions .btn--new span{font-weight:800;color:var(--navy)}
-  .req-copy{margin-top:4px}
   .foot{margin:18px 0 26px;padding-top:14px;border-top:1px solid #E2E8F2;font-size:11px;line-height:1.7;color:#98A3B6;text-align:center}
   .foot b{color:#4B5872;font-weight:800}
 
@@ -286,6 +284,27 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
   }
+
+  /* ── 접수 완료 화면 ────────────────────── */
+  .done-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 18px 18px;text-align:center}
+  .done-ico{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--green-bg);border:1px solid #C8EBD8;color:var(--green-ink);font-size:26px;font-weight:800;line-height:1}
+  .done-card h2{margin-top:14px;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.03em;color:var(--navy);word-break:keep-all}
+  .done-lead{margin-top:9px;font-size:14px;line-height:1.62;color:#33415C;font-weight:700;word-break:keep-all}
+  .done-lead b{color:var(--green-ink);font-weight:800}
+  .done-sum{margin-top:16px;border:1px solid #E9EEF7;border-radius:13px;background:#FBFCFE;padding:3px 13px;text-align:left}
+  .done-sum__row{display:grid;grid-template-columns:76px 1fr;gap:9px;padding:9px 0;border-top:1px solid #F1F4FA;font-size:12.5px;line-height:1.5}
+  .done-sum__row:first-child{border-top:0}
+  .done-sum__k{font-weight:800;color:#8A97AE}
+  .done-sum__v{font-weight:700;color:#1F2A40;word-break:break-word;white-space:pre-wrap}
+  .done-steps{margin-top:14px;display:grid;gap:7px}
+  .done-step{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12px;line-height:1.55;color:#5A6883;word-break:keep-all}
+  .done-step .n{flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#EEF3FB;color:#3D5885;display:grid;place-items:center;font-size:10px;font-weight:800}
+  .done-actions{margin-top:16px;display:grid;gap:8px}
+  .done-actions .btn--ghost{font-size:13px}
+  .form-err{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--red-bg);border:1px solid #F5C2C2;color:var(--red-ink);font-size:12.5px;line-height:1.55;font-weight:600;word-break:keep-all}
+  .form-err .btn--sm{margin-top:9px}
+  .btn--sm{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:38px;padding:0 13px;border-radius:10px;background:#fff;border:1.5px solid #E6C4C4;color:var(--red-ink);font-size:12px;font-weight:800;box-shadow:none}
+  .mode-note.is-info{background:#EEF4FF;border-color:#D7E3FA;color:#26436F}
 
   /* ── 인쇄 / PDF ───────────────────────── */
   .print-only{display:none}
@@ -350,7 +369,7 @@
         <span class="brand__ko">미팅 전용 · 내부 사용</span>
       </span>
     </a>
-    <span class="bar-chip" id="modeChip"><span class="dot" aria-hidden="true"></span><span id="modeChipTxt">예시 프리뷰</span></span>
+    <span class="bar-chip" id="modeChip"><span class="dot" aria-hidden="true"></span><span id="modeChipTxt">실측 접수</span></span>
   </div>
 </header>
 
@@ -359,8 +378,8 @@
   <!-- ============ 화면 1 · 입력 ============ -->
   <section id="screenInput" aria-labelledby="inputTitle">
     <div class="intro">
-      <h1 id="inputTitle">미팅 현장에서<br><em>브랜드 + 키워드</em> 바로 확인</h1>
-      <p>브랜드명과 키워드를 넣으면 경쟁사 실명 대조표 · 점유율 게이지 · 블로그 발행 가속도 · 병목 공략 포인트까지 한 화면에 정리됩니다. 횟수 제한 없이 계속 조회할 수 있습니다.</p>
+      <h1 id="inputTitle">미팅 현장에서<br><em>브랜드 + 키워드</em> 바로 접수</h1>
+      <p>브랜드명과 키워드를 남기면 네이버 쇼핑·쿠팡 자연노출 상위 10개와 블로그 발행량을 직접 실측해, 경쟁사 실명 대조 리포트로 보내 드립니다. 횟수 제한 없이 계속 접수할 수 있습니다.</p>
     </div>
 
     <form class="form-card" id="meetingForm" novalidate>
@@ -378,24 +397,66 @@
         <textarea class="input" id="memoInput" name="memo" rows="2" maxlength="200" placeholder="예) 12월 광고 예산 300만 · 리뷰 체험단 문의"></textarea>
       </div>
       <div class="field">
-        <button class="btn" id="submitBtn" type="submit">분석 화면 열기</button>
+        <button class="btn" id="submitBtn" type="submit">실측 요청 보내기</button>
       </div>
-      <p class="form-note" id="formNote">Enter로 바로 열립니다. 조회 기록은 이 기기에만 저장됩니다.</p>
+      <p class="form-note" id="formNote">Enter로 바로 접수됩니다. 요청 기록은 이 기기에만 저장됩니다.</p>
 
-      <div class="mode-note" id="modeNote">
-        <span class="ico" aria-hidden="true">⚙️</span>
-        <span id="modeNoteTxt"><b>실측 API 연결 전</b> — 지금은 예시 데이터로 화면 구조를 보여줍니다. 내부전산 API를 연결하면 입력한 브랜드·키워드의 실측값으로 바로 바뀝니다.</span>
+      <div class="mode-note is-info" id="modeNote">
+        <span class="ico" id="modeNoteIco" aria-hidden="true">⏱</span>
+        <span id="modeNoteTxt"><b>접수 후 3~5분</b> — 네이버 쇼핑·쿠팡 자연노출 상위 10개와 블로그 발행량을 직접 실측해 리포트로 보내 드립니다.</span>
+      </div>
+
+      <div class="form-err" id="formError" hidden role="alert">
+        <span id="formErrorTxt"></span>
+        <button class="btn--sm" id="errCopyBtn" type="button">요청 문구 복사</button>
       </div>
     </form>
 
     <section class="hist" aria-labelledby="histTitle">
       <div class="hist__head">
-        <h2 class="hist__t" id="histTitle">오늘 조회한 키워드 <span id="histCount">0건</span></h2>
+        <h2 class="hist__t" id="histTitle">오늘 접수한 키워드 <span id="histCount">0건</span></h2>
         <button class="hist__clear" id="histClear" type="button" hidden>기록 지우기</button>
       </div>
-      <p class="hist__empty" id="histEmpty">아직 조회한 키워드가 없습니다. 미팅 중 조회한 브랜드·키워드가 여기에 시간순으로 쌓입니다.</p>
+      <p class="hist__empty" id="histEmpty">아직 접수한 키워드가 없습니다. 미팅 중 접수한 브랜드·키워드가 여기에 시간순으로 쌓입니다.</p>
       <ul class="hist__list" id="histList"></ul>
     </section>
+
+    <p class="foot">실측은 네이버 쇼핑·쿠팡 자연노출(광고 제외) 상위 10개와 블로그 결합 검색 기준입니다.<br><b>주식회사 바이와이즈</b> · 조범진 팀장 010-2517-5140 · 카톡 mwmw5330</p>
+  </section>
+
+  <!-- ============ 화면 2 · 접수 완료 ============ -->
+  <section class="res" id="screenDone" hidden aria-labelledby="doneTitle">
+    <div class="done-card">
+      <span class="done-ico" aria-hidden="true">✓</span>
+      <h2 id="doneTitle">실측 요청이 접수되었습니다</h2>
+      <p class="done-lead">약 <b>3~5분 내</b>로 실제 네이버·쿠팡 경쟁사 TOP 5 및 미팅 리포트가 전달됩니다.</p>
+      <div class="done-sum">
+        <div class="done-sum__row"><span class="done-sum__k">브랜드</span><span class="done-sum__v" id="doneBrand">—</span></div>
+        <div class="done-sum__row"><span class="done-sum__k">키워드</span><span class="done-sum__v" id="doneKeyword">—</span></div>
+        <div class="done-sum__row"><span class="done-sum__k">미팅 메모</span><span class="done-sum__v" id="doneMemo">—</span></div>
+        <div class="done-sum__row"><span class="done-sum__k">접수 시각</span><span class="done-sum__v num" id="doneAt">—</span></div>
+      </div>
+      <div class="done-steps">
+        <div class="done-step"><span class="n">1</span><span>네이버 블로그 <b>“브랜드 + 키워드”</b> 결합 검색 30일·7일 발행량</span></div>
+        <div class="done-step"><span class="n">2</span><span>네이버 쇼핑·쿠팡 <b>광고 제외 자연노출 상위 10개</b> — 우리 순위·리뷰·별점 vs 경쟁사 TOP 5</span></div>
+        <div class="done-step"><span class="n">3</span><span>실명 대조 카드 + 카톡 5줄 요약을 <b>카톡 mwmw5330</b>으로 전달</span></div>
+      </div>
+      <div class="done-actions">
+        <button class="btn btn--green" id="addBtn" type="button">다른 키워드 바로 추가하기</button>
+        <button class="btn btn--ghost" id="copyReqBtn" type="button">접수 내용 복사</button>
+      </div>
+    </div>
+
+    <section class="hist" aria-labelledby="doneHistTitle">
+      <div class="hist__head">
+        <h2 class="hist__t" id="doneHistTitle">오늘 접수한 키워드 <span id="doneHistCount">0건</span></h2>
+        <button class="hist__clear" id="doneHistClear" type="button" hidden>기록 지우기</button>
+      </div>
+      <p class="hist__empty" id="doneHistEmpty">아직 접수한 키워드가 없습니다. 미팅 중 접수한 브랜드·키워드가 여기에 시간순으로 쌓입니다.</p>
+      <ul class="hist__list" id="doneHistList"></ul>
+    </section>
+
+    <p class="foot">다른 키워드도 횟수 제한 없이 바로 접수할 수 있습니다.<br><b>주식회사 바이와이즈</b> · 조범진 팀장 010-2517-5140 · 카톡 mwmw5330</p>
   </section>
 
   <!-- ============ 화면 2 · 결과 ============ -->
@@ -470,9 +531,6 @@
 
     <div class="print-only print-foot" id="printFoot"></div>
 
-    <div class="actions no-print req-copy" id="reqActions" hidden>
-      <button class="btn btn--wide" id="reqCopyBtn" type="button">분석 요청 문구 복사</button>
-    </div>
     <div class="actions no-print" id="actions">
       <button class="btn btn--green btn--wide" id="copyBtn" type="button">카톡 전달용 요약 복사</button>
       <button class="btn btn--print" id="printBtn" type="button">결과 저장 / 인쇄</button>
@@ -496,11 +554,13 @@
   'use strict';
 
   /* =====================================================================
-     0) 내부전산 API 연결 지점  ── 서정환님 내부전산 담당
+     0) 실측 API 연결 지점  ── 서정환님 내부전산 담당
      ---------------------------------------------------------------------
      아래 MEETING_API_ENDPOINT 에 분석 API 주소를 넣으면, 이 페이지는
      입력값을 POST 로 보내고 돌아온 JSON 을 그대로 4개 섹션에 바인딩한다.
-     주소를 넣지 않으면( null ) 예시 프리뷰로 동작한다.
+     주소를 넣지 않으면( null ) '실측 접수 모드' 로 동작한다 — 입력값을
+     FormSubmit 으로 mwmw5330@naver.com 에 보내고, 접수 자동화가 네이버·
+     쿠팡·블로그를 직접 실측해 리포트를 카톡으로 보낸다.
 
        var MEETING_API_ENDPOINT = 'https://api.bwz.kr/meeting/analyze';
 
@@ -555,7 +615,7 @@
        "{브랜드명} {키워드}" 결합 검색 결과로 집계한다(브랜드 단독 검색 금지).
      · 점유율·평균 대비 %·일평균·가속도는 응답에 없어도 페이지가 원수치로 계산한다.
      · 실패(HTTP 4xx/5xx·타임아웃·JSON 아님) 시 화면은 오류를 띄우고
-       '예시 프리뷰로 보기' 를 제공한다.
+       요청 접수 모드로 다시 보낼 수 있게 안내한다.
      ===================================================================== */
   var MEETING_API_ENDPOINT = null;   // ← 내부전산 API 주소를 여기에 넣으면 즉시 실측 모드
   var MEETING_API_TIMEOUT_MS = 12000;
@@ -564,62 +624,20 @@
     manager: '조범진 팀장',
     phone: '010-2517-5140',
     kakao: 'mwmw5330',
-    site: 'www.bwz.kr'
+    site: 'www.bwz.kr',
+    email: 'mwmw5330@naver.com',
+    /* 고객용 자가진단 페이지(index.html)와 같은 FormSubmit 엔드포인트 */
+    endpoint: 'https://formsubmit.co/ajax/mwmw5330@naver.com',
+    formAction: 'https://formsubmit.co/mwmw5330@naver.com'
   };
 
   var HISTORY_KEY = 'bwz_meeting_history_v1';
   var HISTORY_MAX = 60;
 
-  /* =====================================================================
-     1) 예시 데이터 (API 연결 전 프리뷰)
-     ---------------------------------------------------------------------
-     실측이 아니다. 화면 구조 검증용 예시 케이스(톤28 / 펩타이드)이며
-     화면 곳곳에 '예시' 로 표시된다. API 를 연결하면 쓰이지 않는다.
-     ===================================================================== */
-  var PREVIEW_CASE = {
-    brand: '톤28',
-    keyword: '펩타이드',
-    measuredAt: '2026-12-02T05:40:00+09:00',
-    naver: {
-      our_rank: 0,
-      our_reviews: 0,
-      our_rating: null,
-      top: [
-        { rank: 1, brand: '에버콜라겐', name: '뉴트리 에버콜라겐 타임비오틴업 3개월분', reviews: 45000, rating: 4.87 },
-        { rank: 2, brand: '주영엔에스', name: '모발 펩타이드 콜라겐 3270 4개', reviews: 7778, rating: 4.74 },
-        { rank: 3, brand: '더작', name: '저분자 콜라겐 비오틴 펩타이드 300달톤 60정', reviews: 12400, rating: 4.81 },
-        { rank: 4, brand: '뉴트리코어', name: 'WCS 콜라겐담다 저분자 콜라겐 펩타이드', reviews: 3150, rating: 4.79 },
-        { rank: 5, brand: '종근당건강', name: '올앳미 비타콜라겐 저분자 펩타이드 30포', reviews: 983, rating: 4.83 }
-      ],
-      top10_reviews_total: 120400,
-      avg_reviews: 12040,
-      avg_rating: 4.80
-    },
-    coupang: {
-      our_rank: 0,
-      our_reviews: 0,
-      our_rating: null,
-      top: [
-        { rank: 1, brand: '에버콜라겐', name: '타임비오틴업 6개월분', reviews: 41230, rating: 4.8 },
-        { rank: 2, brand: '주영엔에스', name: '모발 펩타이드 콜라겐 3270', reviews: 9840, rating: 4.7 },
-        { rank: 3, brand: '더작', name: '저분자 콜라겐 펩타이드 정 6개월', reviews: 5320, rating: 4.8 },
-        { rank: 4, brand: '종근당건강', name: '올앳미 비타콜라겐 30포', reviews: 2870, rating: 4.8 },
-        { rank: 5, brand: '뉴트리코어', name: '콜라겐담다 GT 30포', reviews: 1640, rating: 4.7 }
-      ],
-      top10_reviews_total: 70130,
-      avg_reviews: 7013,
-      avg_rating: 4.77
-    },
-    blog: {
-      query: '톤28 펩타이드',
-      ours_30d: 22, ours_7d: 4,
-      comp_30d: 626, comp_7d: 145,
-      comp_count: 14
-    }
-  };
+  var state = { data: null, busy: false, submitting: false, lastRequest: null };
 
   /* =====================================================================
-     2) 유틸
+     1) 유틸
      ===================================================================== */
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -652,14 +670,9 @@
     if (ch < 0xAC00 || ch > 0xD7A3) return withoutBatchim;
     return ((ch - 0xAC00) % 28) !== 0 ? withBatchim : withoutBatchim;
   }
-  function withBrand(s, brand) {
-    /* 예시 문구의 '톤28' 을 입력 브랜드로 치환 */
-    if (!brand) return s;
-    return String(s).split('톤28').join(brand);
-  }
 
   /* =====================================================================
-     3) 데이터 정규화 (API 응답 · 예시 모두 같은 모양으로)
+     2) 데이터 정규화 (API 응답 → 화면 모양)
      ===================================================================== */
   function pickPlatform(raw) {
     raw = raw || {};
@@ -697,7 +710,7 @@
     var brand = String(raw.brand != null ? raw.brand : meta.brand || '').trim();
     var keyword = String(raw.keyword != null ? raw.keyword : meta.keyword || '').trim();
     var d = {
-      source: meta.source,
+      source: 'api',
       brand: brand,
       keyword: keyword,
       memo: meta.memo || '',
@@ -734,7 +747,7 @@
   }
 
   /* =====================================================================
-     4) 병목 · 공략 포인트 (수치에서 자동 생성)
+     3) 병목 · 공략 포인트 (수치에서 자동 생성)
      ===================================================================== */
   function buildInsight(d, given) {
     var n = d.naver, c = d.coupang, b = d.blog;
@@ -830,10 +843,8 @@
   }
 
   /* =====================================================================
-     5) 렌더 — 결과 화면
+     4) 렌더 — 실측 결과 화면 (MEETING_API_ENDPOINT 연결 시)
      ===================================================================== */
-  var state = { data: null, busy: false };
-
   function renderTable(el, platform, label) {
     var rows = '';
     rows += '<div class="tbl__row tbl__head"><span>#</span><span>브랜드 · 상품명</span><span>리뷰</span><span>별점</span></div>';
@@ -879,30 +890,19 @@
   function renderResult() {
     var d = state.data;
     if (!d) return;
-    var isPreview = d.source === 'preview';
 
     /* 헤더 */
     $('resTitle').innerHTML = esc(d.brand || '브랜드 미입력') + '<span class="dash">·</span>' + esc(d.keyword);
     $('resMeta').innerHTML =
-      '<span>' + esc(fmtDate(d.measuredAt)) + ' ' + esc(fmtTime(d.measuredAt)) + (isPreview ? ' 예시 기준' : ' 조회') + '</span>' +
-      '<span>' + (isPreview ? '예시 데이터' : '실측 데이터') + '</span>' +
+      '<span>' + esc(fmtDate(d.measuredAt)) + ' ' + esc(fmtTime(d.measuredAt)) + ' 조회</span>' +
+      '<span>실측 데이터</span>' +
       (d.memo ? '<span>메모 ' + esc(d.memo.length > 24 ? d.memo.slice(0, 24) + '…' : d.memo) + '</span>' : '');
-    $('resTarget').innerHTML = isPreview
-      ? '아래 수치는 예시 케이스 <b>' + esc(d.example || (PREVIEW_CASE.brand + ' / ' + PREVIEW_CASE.keyword)) + '</b> 기준입니다'
-      : '조회 대상 <b>' + esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + '</b>';
+    $('resTarget').innerHTML = '조회 대상 <b>' + esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + '</b>';
 
-    if (isPreview) {
-      $('resBanner').hidden = false;
-      $('resBannerLive').hidden = true;
-      $('resBanner').innerHTML = '<span class="ico" aria-hidden="true">⚑</span><span><b>예시 프리뷰</b> — 내부전산 API 연결 전이라 <b>' +
-        esc(d.example || '톤28 / 펩타이드') + '</b> 예시 수치로 화면을 채웁니다. <b>' + esc(d.brand || '브랜드') + ' / ' + esc(d.keyword) +
-        '</b> 실측값이 아니며, 연결 후 자동 대체됩니다.</span>';
-    } else {
-      $('resBanner').hidden = true;
-      $('resBannerLive').hidden = false;
-      $('resBannerLive').innerHTML = '<span class="ico" aria-hidden="true">✓</span><span><b>실측 데이터</b> — 광고 제외 자연노출 기준 · 블로그는 "' +
-        esc(d.blog.query) + '" 결합 검색 집계입니다.</span>';
-    }
+    $('resBanner').hidden = true;
+    $('resBannerLive').hidden = false;
+    $('resBannerLive').innerHTML = '<span class="ico" aria-hidden="true">✓</span><span><b>실측 데이터</b> — 광고 제외 자연노출 기준 · 블로그는 "' +
+      esc(d.blog.query) + '" 결합 검색 집계입니다.</span>';
 
     /* ① 실명 대조표 */
     renderTable($('naverTable'), d.naver, '네이버 쇼핑');
@@ -910,7 +910,6 @@
     $('naverPlatNote').textContent = d.naver.ourRank ? '우리 ' + d.naver.ourRank + '위' : '우리 미노출';
     $('coupangPlatNote').textContent = d.coupang.ourRank ? '우리 ' + d.coupang.ourRank + '위' : '우리 미노출';
     $('sec1Tag').textContent = '자연노출 상위 ' + Math.max(d.naver.top.length, d.coupang.top.length, 1);
-    if (isPreview) { $('sec1Tag').textContent += ' · 예시'; $('sec1Tag').classList.add('is-sample'); }
 
     /* ② 게이지 */
     $('gaugeWrap').innerHTML =
@@ -920,8 +919,7 @@
       '<div class="plat plat--coupang"><span class="plat__chip" aria-hidden="true"></span><span class="plat__t">쿠팡</span>' +
       '<span class="plat__n">상위 10개 기준</span></div>' +
       gaugeBlock('쿠팡', d.calc.cShare, d.calc.cVsAvg, d.coupang.ourReviews, d.coupang.avg, d.coupang.total);
-    if (isPreview) { $('sec2Tag').textContent = '리뷰 기준 · 예시'; $('sec2Tag').classList.add('is-sample'); }
-    else { $('sec2Tag').textContent = '리뷰 기준'; }
+    $('sec2Tag').textContent = '리뷰 기준';
 
     /* ③ 발행 가속도 */
     var c2 = d.calc, b = d.blog;
@@ -943,47 +941,126 @@
     var compAccel = c2.compDaily30 > 0 ? c2.compDaily7 / c2.compDaily30 : 0;
     $('accWrap').innerHTML = row('일평균 발행', c2.oursDaily30, c2.oursDaily7, true, accel) +
       row('일평균 발행', c2.compDaily30, c2.compDaily7, false, compAccel);
-    var accelTxt = accel >= 1.15 ? '발행이 늘고 있습니다(' + accel.toFixed(1) + '배)'
-      : accel >= 0.85 ? '발행 속도가 유지되고 있습니다(' + accel.toFixed(1) + '배)'
-      : '최근 7일 발행이 30일 평균보다 느립니다(' + accel.toFixed(1) + '배)';
     var ourShareOfComp = pct(c2.oursDaily30, c2.compDaily30);
     $('accNote').innerHTML = '<b>30일 대비 7일 속도</b> · 우리 ' + accel.toFixed(1) + '배(' +
       (accel >= 0.85 ? '유지·상승' : '둔화') + ') · 경쟁 평균 ' + compAccel.toFixed(1) + '배<br>' +
       '<b>우리 일평균은 경쟁 평균의 ' + pctTxt(ourShareOfComp) + '</b> 수준입니다.';
-    if (isPreview) { $('sec3Tag').textContent = '7일 vs 30일 · 예시'; $('sec3Tag').classList.add('is-sample'); }
-    else { $('sec3Tag').textContent = '7일 vs 30일'; }
+    $('sec3Tag').textContent = '7일 vs 30일';
 
     /* ④ 병목·공략 */
     $('bottleneckLine').innerHTML = d.insight.bottleneck;
-    var pts = d.insight.points.map(function (p, i) {
+    $('attackPoints').innerHTML = d.insight.points.map(function (p, i) {
       return '<li><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + p + '</span></li>';
     }).join('');
-    $('attackPoints').innerHTML = pts;
 
-    /* 복사 버튼 모드 */
-    if (isPreview) {
-      $('copyBtn').hidden = true;
-      $('reqActions').hidden = false;
-      $('actions').classList.add('is-two');
-    } else {
-      $('copyBtn').hidden = false;
-      $('reqActions').hidden = true;
-      $('actions').classList.remove('is-two');
-    }
+    $('copyBtn').hidden = false;
+    $('actions').classList.remove('is-two');
 
-    $('resFoot').innerHTML = isPreview
-      ? '예시 프리뷰 · 내부전산 API 연결 전 화면입니다.<br>실측 연결 후 <b>' + esc(d.brand || '브랜드') + ' / ' + esc(d.keyword) + '</b> 값으로 자동 대체됩니다.'
-      : '실측 기준: 광고 제외 자연노출 상위 10개 · 블로그는 "' + esc(d.blog.query) + '" 결합 검색<br>측정 ' + esc(fmtDateTime(d.measuredAt));
-
-    $('printMeta').textContent = esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + ' · ' + esc(fmtDateTime(d.measuredAt)) + (isPreview ? ' · 예시 프리뷰' : ' · 실측');
+    $('resFoot').innerHTML = '실측 기준: 광고 제외 자연노출 상위 10개 · 블로그는 "' + esc(d.blog.query) + '" 결합 검색<br>측정 ' + esc(fmtDateTime(d.measuredAt));
+    $('printMeta').textContent = esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + ' · ' + esc(fmtDateTime(d.measuredAt)) + ' · 실측';
     $('printFoot').innerHTML = '주식회사 바이와이즈 · ' + esc(CONFIG.manager) + ' ' + esc(CONFIG.phone) + ' · 카톡 ' + esc(CONFIG.kakao) + ' · ' + esc(CONFIG.site) +
-      '<br>' + (isPreview
-        ? '예시 프리뷰(실측 아님) — 내부전산 API 연결 전 화면 구조 확인용'
-        : '광고 제외 자연노출 상위 10개 · 블로그 "' + esc(d.blog.query) + '" 결합 검색 · 경쟁 평균은 산술평균');
+      '<br>광고 제외 자연노출 상위 10개 · 블로그 "' + esc(d.blog.query) + '" 결합 검색 · 경쟁 평균은 산술평균';
   }
 
   /* =====================================================================
-     6) 조회 실행 (API 또는 예시 프리뷰)
+     5) 요청 접수 (MEETING_API_ENDPOINT 가 없을 때)
+     ===================================================================== */
+  function buildRequestPayload(brand, keyword, memo) {
+    var p = {};
+    p._subject = '[바이와이즈_미팅분석요청] ' + (brand || '(브랜드 미입력)') + ' / ' + keyword;
+    p._template = 'table';
+    p._captcha = 'false';
+    p._honey = '';
+    p['브랜드'] = brand || '(브랜드 미입력)';
+    p['키워드'] = keyword;
+    p['미팅 메모'] = memo || '(없음)';
+    p['요청 1 · 블로그'] = '네이버 블로그 "' + (brand ? brand + ' ' : '') + keyword +
+      '" 결합 검색 — 최근 30일·7일 발행량, 일평균 가속도(경쟁사 평균 대비)';
+    p['요청 2 · 네이버 쇼핑'] = 'search.shopping.naver.com 광고 제외 자연노출 상위 10개 — 우리 순위·리뷰·별점 vs 경쟁사 TOP 5 실명·리뷰·별점·상위 10개 평균';
+    p['요청 3 · 쿠팡'] = 'coupang.com 광고 제외 자연노출 상위 10개 — 우리 순위·리뷰·별점 vs 경쟁사 TOP 5 실명·리뷰·별점·상위 10개 평균';
+    p['전달'] = '네이버·쿠팡 실측 미팅 리포트 카드(PNG) + 카톡 5줄 요약';
+    p['접수 시각'] = fmtDateTime(new Date());
+    try { p['접수 화면'] = (typeof location !== 'undefined' && location.href) ? location.href : ''; } catch (e) { p['접수 화면'] = ''; }
+    return p;
+  }
+
+  function requestText(brand, keyword, memo) {
+    var lines = [];
+    lines.push('[바이와이즈_미팅분석요청] ' + (brand || '(브랜드 미입력)') + ' / ' + keyword);
+    if (memo) lines.push('메모: ' + memo);
+    lines.push('· 네이버 블로그: "' + (brand ? brand + ' ' : '') + keyword + '" 결합 검색 최근 30일·7일 발행량');
+    lines.push('· 네이버 쇼핑: 광고 제외 자연노출 상위 10개 — 우리 순위·리뷰·별점 vs 경쟁사 TOP 5 실명');
+    lines.push('· 쿠팡: 광고 제외 자연노출 상위 10개 — 우리 순위·리뷰·별점 vs 경쟁사 TOP 5 실명');
+    lines.push('· 3~5분 내 실측 리포트(카드 PNG) + 카톡 5줄 요약 전달');
+    return lines.join('\n');
+  }
+
+  function postFormSubmit(payload) {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
+    return fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (json) {
+        return { ok: res.ok, json: json };
+      }).catch(function () {
+        return { ok: res.ok, json: null };
+      });
+    }).then(function (r) {
+      var success = r.json && (r.json.success === true || r.json.success === 'true' || r.json.success === 'True');
+      if (r.ok && success) return true;
+      throw new Error('HTTP ' + (r.json && r.json.message ? r.json.message : 'error'));
+    });
+  }
+
+  function showFormError(msg) {
+    $('formErrorTxt').textContent = msg;
+    $('formError').hidden = false;
+  }
+  function hideFormError() {
+    $('formError').hidden = true;
+  }
+
+  function submitRequest(brand, keyword, memo) {
+    if (state.submitting) return;
+    hideFormError();
+    state.submitting = true;
+    state.lastRequest = { brand: brand, keyword: keyword, memo: memo };
+    var btn = $('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+    var finish = function () {
+      state.submitting = false;
+      btn.disabled = false;
+      btn.textContent = '실측 요청 보내기';
+    };
+    postFormSubmit(buildRequestPayload(brand, keyword, memo)).then(function () {
+      finish();
+      showDone(brand, keyword, memo);
+      pushHistory({ brand: brand, keyword: keyword, memo: memo, at: new Date().toISOString(), mode: 'request' });
+    }).catch(function (err) {
+      finish();
+      showFormError('전송에 실패했습니다' + (err && err.message ? ' (' + err.message + ')' : '') +
+        '. 잠시 후 다시 시도하거나, 아래 요청 문구를 복사해 카톡 ' + CONFIG.kakao + '으로 보내 주세요.');
+    });
+  }
+
+  function showDone(brand, keyword, memo) {
+    $('doneBrand').textContent = brand || '(브랜드 미입력)';
+    $('doneKeyword').textContent = keyword;
+    $('doneMemo').textContent = memo || '없음';
+    $('doneAt').textContent = fmtDateTime(new Date());
+    $('screenInput').hidden = true;
+    $('screenResult').hidden = true;
+    $('screenDone').hidden = false;
+    renderHistory();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    try { history.pushState({ bwz: 'done' }, ''); } catch (e) {}
+  }
+
+  /* =====================================================================
+     6) 실측 조회 실행 (API 모드)
      ===================================================================== */
   function setBusy(on, title, sub) {
     state.busy = !!on;
@@ -1023,57 +1100,35 @@
     });
   }
 
-  function openResult(brand, keyword, memo) {
+  function openResultApi(brand, keyword, memo) {
     if (state.busy) return;
-    var entry = { brand: brand, keyword: keyword, memo: memo, at: new Date().toISOString() };
-    var showIt = function () {
-      setBusy(false);
-      $('screenInput').hidden = true;
-      $('screenResult').hidden = false;
-      renderResult();
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      pushHistory(entry);
-      try { history.pushState({ bwz: 'result' }, ''); } catch (e) {}
-    };
-
-    if (!MEETING_API_ENDPOINT) {
-      /* 예시 프리뷰: 제목·조회 대상은 입력값, 수치는 예시 케이스(톤28/펩타이드) */
-      var previewRaw = {
-        measured_at: PREVIEW_CASE.measuredAt,
-        brand: brand,
-        keyword: keyword,
-        naver: PREVIEW_CASE.naver,
-        coupang: PREVIEW_CASE.coupang,
-        blog: PREVIEW_CASE.blog
-      };
-      state.data = normalize(previewRaw, { source: 'preview', brand: brand, keyword: keyword, memo: memo });
-      state.data.example = PREVIEW_CASE.brand + ' / ' + PREVIEW_CASE.keyword;
-      state.data.exampleQuery = PREVIEW_CASE.blog.query;
-      showIt();
-      return;
-    }
-
+    hideFormError();
     setBusy(true, '실측 분석 중…', '네이버 쇼핑·쿠팡 자연노출과 블로그 발행량을 확인합니다.');
     $('screenInput').hidden = true;
+    $('screenDone').hidden = true;
     $('screenResult').hidden = true;
     $('busyBox').scrollIntoView({ block: 'center' });
 
     fetchApi(brand, keyword, memo).then(function (json) {
-      state.data = normalize(json, { source: 'api', brand: brand, keyword: keyword, memo: memo });
-      showIt();
+      state.data = normalize(json, { brand: brand, keyword: keyword, memo: memo });
+      setBusy(false);
+      $('screenResult').hidden = false;
+      renderResult();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      pushHistory({ brand: brand, keyword: keyword, memo: memo, at: new Date().toISOString(), mode: 'api' });
+      try { history.pushState({ bwz: 'result' }, ''); } catch (e) {}
     }).catch(function (err) {
       setBusy(false);
       $('screenInput').hidden = false;
       $('screenResult').hidden = true;
       showToast('실측 분석에 실패했습니다 (' + (err && err.message ? err.message : '네트워크') + ')');
-      var note = $('modeNote');
-      note.classList.remove('is-live');
-      $('modeNoteTxt').innerHTML = '<b>실측 연결 오류</b> — 잠시 후 다시 시도하거나, 예시 프리뷰로 화면 구조를 확인할 수 있습니다. (' + esc(err && err.message ? err.message : '네트워크') + ')';
+      showFormError('실측 분석에 실패했습니다' + (err && err.message ? ' (' + err.message + ')' : '') +
+        '. 잠시 후 다시 시도하거나, 요청 문구를 복사해 카톡 ' + CONFIG.kakao + '으로 보내 주세요.');
     });
   }
 
   /* =====================================================================
-     7) 오늘 조회 히스토리 (localStorage · 잠금 없음)
+     7) 오늘 접수 히스토리 (localStorage · 잠금 없음)
      ===================================================================== */
   function readHistory() {
     try {
@@ -1093,19 +1148,20 @@
     writeHistory(arr);
     renderHistory();
   }
-  function renderHistory() {
-    var arr = readHistory();
-    var today = todayKey(new Date());
-    var todays = arr.filter(function (x) { return x.at && todayKey(new Date(x.at)) === today; });
-    var list = $('histList');
-    var empty = $('histEmpty');
-    var clear = $('histClear');
-    $('histCount').textContent = todays.length + '건';
+
+  var HISTORY_BOXES = ['hist', 'doneHist'];
+
+  function renderHistoryBox(prefix, todays, totalCount) {
+    var list = $(prefix + 'List');
+    if (!list) return;
+    var empty = $(prefix + 'Empty');
+    var clear = $(prefix + 'Clear');
+    $(prefix + 'Count').textContent = todays.length + '건';
     if (!todays.length) {
       list.innerHTML = '';
       list.hidden = true;
       empty.hidden = false;
-      clear.hidden = arr.length === 0;
+      clear.hidden = totalCount === 0;
       return;
     }
     empty.hidden = true;
@@ -1113,11 +1169,12 @@
     clear.hidden = false;
     list.innerHTML = todays.map(function (x, i) {
       var d = new Date(x.at);
+      var badge = x.mode === 'api' ? '실측 완료' : '접수';
       return '<li><button class="hist__row" type="button" data-i="' + i + '">' +
         '<span class="hist__time num">' + fmtTime(d) + '</span>' +
         '<span class="hist__kw"><b>' + esc(x.brand || '브랜드 미입력') + ' · ' + esc(x.keyword) + '</b>' +
         '<span>' + esc(x.memo || '메모 없음') + '</span></span>' +
-        '<span class="hist__go">다시 보기</span>' +
+        '<span class="hist__go">' + badge + ' · 다시 넣기</span>' +
       '</button></li>';
     }).join('');
     list.onclick = function (e) {
@@ -1126,15 +1183,25 @@
       if (!t || t === list) return;
       var item = todays[Number(t.getAttribute('data-i'))];
       if (!item) return;
-      $('brandInput').value = item.brand || '';
-      $('keywordInput').value = item.keyword || '';
-      $('memoInput').value = item.memo || '';
-      openResult(item.brand || '', item.keyword, item.memo || '');
+      fillAndReturn(item.brand || '', item.keyword || '', item.memo || '');
     };
   }
 
+  function renderHistory() {
+    var arr = readHistory();
+    var today = todayKey(new Date());
+    var todays = arr.filter(function (x) { return x.at && todayKey(new Date(x.at)) === today; });
+    HISTORY_BOXES.forEach(function (prefix) { renderHistoryBox(prefix, todays, arr.length); });
+  }
+
+  function clearHistory() {
+    try { window.localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+    renderHistory();
+    showToast('접수 기록을 지웠습니다');
+  }
+
   /* =====================================================================
-     8) 복사 (카톡 요약 / 분석 요청 문구)
+     8) 복사 (카톡 요약 / 요청 문구)
      ===================================================================== */
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
@@ -1150,6 +1217,7 @@
     return ok;
   }
   function copyText(text, label) {
+    if (!text) { showToast('복사할 내용이 없습니다'); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         showToast(label + ' 복사했습니다');
@@ -1174,20 +1242,10 @@
     return lines.join('\n');
   }
 
-  function requestText() {
-    var d = state.data;
-    var brand = $('brandInput').value.trim();
-    var keyword = $('keywordInput').value.trim();
-    var memo = $('memoInput').value.trim();
-    var lines = [];
-    lines.push('[바이와이즈_미팅분석요청] ' + (brand || '(브랜드 미입력)') + ' / ' + keyword);
-    if (memo) lines.push('메모: ' + memo);
-    lines.push('· 네이버 쇼핑: 광고 제외 자연노출 상위 10개 — 순위·리뷰수·별점 (우리 vs 경쟁 평균)');
-    lines.push('· 쿠팡: 광고 제외 자연노출 상위 10개 — 순위·리뷰수·별점');
-    lines.push('· 네이버 블로그: "' + (brand ? brand + ' ' : '') + keyword + '" 결합 검색 최근 30일·7일 발행량');
-    lines.push('· 경쟁사 실명 TOP 5 상품명까지');
-    if (d && d.source === 'preview') lines.push('(미팅 중 · 결과는 카톡으로 부탁드립니다)');
-    return lines.join('\n');
+  function currentRequestText() {
+    var r = state.lastRequest;
+    if (r) return requestText(r.brand || '', r.keyword || '', r.memo || '');
+    return requestText($('brandInput').value.trim(), $('keywordInput').value.trim(), $('memoInput').value.trim());
   }
 
   /* =====================================================================
@@ -1195,13 +1253,15 @@
      ===================================================================== */
   function setModeUi() {
     var live = !!MEETING_API_ENDPOINT;
-    var chip = $('modeChip'), note = $('modeNote');
-    chip.classList.toggle('is-live', live);
-    $('modeChipTxt').textContent = live ? '실측 모드' : '예시 프리뷰';
+    $('modeChip').classList.toggle('is-live', live);
+    $('modeChipTxt').textContent = live ? '실측 모드' : '실측 접수';
+    var note = $('modeNote');
     note.classList.toggle('is-live', live);
+    note.classList.toggle('is-info', !live);
+    $('modeNoteIco').textContent = live ? '✓' : '⏱';
     $('modeNoteTxt').innerHTML = live
-      ? '<b>실측 모드</b> — 입력한 브랜드·키워드로 내부전산 API를 조회해 실제 수치를 보여줍니다.'
-      : '<b>실측 API 연결 전</b> — 지금은 예시 데이터로 화면 구조를 보여줍니다. 내부전산 API를 연결하면 입력한 브랜드·키워드의 실측값으로 바로 바뀝니다.';
+      ? '<b>실측 모드</b> — 입력한 브랜드·키워드로 네이버·쿠팡·블로그를 바로 조회해 화면에 보여줍니다.'
+      : '<b>접수 후 3~5분</b> — 네이버 쇼핑·쿠팡 자연노출 상위 10개와 블로그 발행량을 직접 실측해 리포트로 보내 드립니다. 횟수 제한은 없습니다.';
   }
 
   function validateKeyword() {
@@ -1212,36 +1272,52 @@
     return ok;
   }
 
+  function fillAndReturn(brand, keyword, memo) {
+    $('screenResult').hidden = true;
+    $('screenDone').hidden = true;
+    $('screenInput').hidden = false;
+    $('brandInput').value = brand || '';
+    $('keywordInput').value = keyword || '';
+    $('memoInput').value = memo || '';
+    $('keywordInput').classList.remove('has-error');
+    $('keywordErr').classList.remove('is-on');
+    hideFormError();
+    renderHistory();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(function () { try { $('keywordInput').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+
   function backToInput(keepBrand) {
     $('screenResult').hidden = true;
+    $('screenDone').hidden = true;
     $('screenInput').hidden = false;
     if (!keepBrand) $('brandInput').value = '';
     $('keywordInput').value = '';
     $('memoInput').value = '';
     $('keywordInput').classList.remove('has-error');
     $('keywordErr').classList.remove('is-on');
+    hideFormError();
     renderHistory();
     window.scrollTo({ top: 0, behavior: 'auto' });
     setTimeout(function () { try { $('keywordInput').focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
 
-  /* ?brand=톤28&keyword=펩타이드 로 바로 열기 (미팅 중 링크 공유용) */
-  function autoOpenFromUrl() {
+  /* ?brand=톤28&keyword=펩타이드 — 링크로 열 때 입력칸만 채운다(자동 전송하지 않음) */
+  function prefillFromUrl() {
     var q;
-    try { q = new URLSearchParams(window.location.search); } catch (e) { return false; }
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
     var brand = (q.get('brand') || '').trim();
     var keyword = (q.get('keyword') || q.get('kw') || '').trim();
-    if (!keyword) return false;
-    $('brandInput').value = brand;
-    $('keywordInput').value = keyword;
-    $('memoInput').value = (q.get('memo') || '').trim();
-    openResult(brand, keyword, $('memoInput').value);
-    return true;
+    var memo = (q.get('memo') || '').trim();
+    if (brand) $('brandInput').value = brand;
+    if (keyword) $('keywordInput').value = keyword;
+    if (memo) $('memoInput').value = memo;
   }
 
   function init() {
     setModeUi();
     renderHistory();
+    prefillFromUrl();
 
     $('meetingForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1249,7 +1325,11 @@
         $('keywordInput').focus();
         return;
       }
-      openResult($('brandInput').value.trim(), $('keywordInput').value.trim(), $('memoInput').value.trim());
+      var brand = $('brandInput').value.trim();
+      var keyword = $('keywordInput').value.trim();
+      var memo = $('memoInput').value.trim();
+      if (MEETING_API_ENDPOINT) openResultApi(brand, keyword, memo);
+      else submitRequest(brand, keyword, memo);
     });
 
     $('keywordInput').addEventListener('input', function () {
@@ -1257,30 +1337,38 @@
       $('keywordErr').classList.remove('is-on');
     });
 
-    $('histClear').addEventListener('click', function () {
-      try { window.localStorage.removeItem(HISTORY_KEY); } catch (e) {}
-      renderHistory();
-      showToast('조회 기록을 지웠습니다');
+    $('histClear').addEventListener('click', clearHistory);
+    $('doneHistClear').addEventListener('click', clearHistory);
+
+    $('addBtn').addEventListener('click', function () {
+      backToInput(true);
     });
+    $('copyReqBtn').addEventListener('click', function () { copyText(currentRequestText(), '접수 내용을'); });
+    $('errCopyBtn').addEventListener('click', function () { copyText(currentRequestText(), '요청 문구를'); });
 
     $('copyBtn').addEventListener('click', function () { copyText(kakaoText(), '카톡 요약을'); });
-    $('reqCopyBtn').addEventListener('click', function () { copyText(requestText(), '분석 요청 문구를'); });
     $('printBtn').addEventListener('click', function () { window.print(); });
     $('newBtn').addEventListener('click', function () { backToInput(true); });
 
     /* 브라우저 뒤로가기 = 입력 화면으로 */
     window.addEventListener('popstate', function () {
-      if (!$('screenResult').hidden) backToInput(true);
+      if (!$('screenResult').hidden || !$('screenDone').hidden) backToInput(true);
     });
 
-    autoOpenFromUrl();
+    document.documentElement.setAttribute('data-bwz-ready', '1');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
   /* 검수용 */
-  window.BWZ_MEETING = { version: '1.0', hasApi: function () { return !!MEETING_API_ENDPOINT; } };
+  window.BWZ_MEETING = {
+    version: '2.0',
+    mode: function () { return MEETING_API_ENDPOINT ? 'api' : 'request'; },
+    hasApi: function () { return !!MEETING_API_ENDPOINT; },
+    endpoint: CONFIG.endpoint,
+    email: CONFIG.email
+  };
 })();
 </script>
 </body>
