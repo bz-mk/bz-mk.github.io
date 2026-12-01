@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>미팅 전용 키워드 분석 | 바이와이즈</title>
+<meta name="theme-color" content="#0B1730">
+<meta name="description" content="업체 미팅 현장 전용 키워드 분석 화면. 브랜드명+키워드를 넣으면 경쟁사 실명 대조·점유율 게이지·블로그 발행 가속도·병목 공략 포인트를 바로 보여줍니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0B1730;
+    --navy-2:#142446;
+    --ink:#101A2E;
+    --muted:#5A6883;
+    --line:#E4E9F2;
+    --bg:#F4F7FB;
+    --green:#0E9F6E;
+    --green-ink:#046A47;
+    --green-bg:#E7F7EF;
+    --amber:#D97706;
+    --amber-ink:#8A4B00;
+    --amber-bg:#FEF3DF;
+    --red:#DC2626;
+    --red-ink:#991B1B;
+    --red-bg:#FDECEC;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 14px 34px -18px rgba(11,23,48,.20);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:radial-gradient(900px 420px at 50% -180px, #E7EEFA 0%, rgba(231,238,250,0) 70%), var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  button{font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  .num{font-variant-numeric:tabular-nums}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ── 상단 바 ───────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(244,247,251,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(228,233,242,.9);
+    padding:10px 0;
+  }
+  .topbar__in{display:flex;align-items:center;gap:10px}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+  .brand__mark{width:30px;height:30px;border-radius:9px;background:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .brand__txt{display:flex;flex-direction:column;line-height:1.1}
+  .brand__en{font-size:13.5px;font-weight:800;letter-spacing:.05em;color:var(--navy)}
+  .brand__ko{font-size:10px;font-weight:600;color:var(--muted)}
+  .bar-chip{
+    margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:800;letter-spacing:-.01em;padding:5px 9px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--muted);
+  }
+  .bar-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .bar-chip.is-live .dot{background:var(--green)}
+  .bar-chip.is-live{color:var(--green-ink);border-color:#C8EBD8;background:var(--green-bg)}
+
+  /* ── 입력 화면 ─────────────────────────── */
+  .intro{padding:22px 2px 4px}
+  .intro h1{font-size:26px;line-height:1.28;font-weight:800;letter-spacing:-.03em;color:var(--navy);word-break:keep-all}
+  .intro h1 em{font-style:normal;color:var(--green-ink)}
+  .intro p{margin-top:9px;font-size:13.5px;line-height:1.62;color:var(--muted);word-break:keep-all}
+  .form-card{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px}
+  .field + .field{margin-top:15px}
+  .field label{display:flex;align-items:baseline;gap:5px;font-size:12.5px;font-weight:800;color:#26324A;margin-bottom:6px}
+  .field .req{font-size:10.5px;font-weight:800;color:var(--green-ink);background:var(--green-bg);padding:1px 6px;border-radius:5px}
+  .field .opt{font-size:10.5px;font-weight:800;color:#98A3B6;background:#F2F5FA;padding:1px 6px;border-radius:5px}
+  .input{
+    width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:13px;
+    background:#FBFCFE;color:var(--ink);font-size:16px;font-weight:600;
+    -webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  textarea.input{height:auto;min-height:62px;padding:12px 14px;line-height:1.55;resize:vertical;font-weight:500;font-size:15px}
+  .input::placeholder{color:#A6B0C2;font-weight:400}
+  .input:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(14,159,110,.12)}
+  .input.has-error{border-color:var(--red);background:#FFF8F8;box-shadow:0 0 0 4px rgba(220,38,38,.10)}
+  .field__err{display:none;margin-top:6px;font-size:12px;font-weight:700;color:var(--red-ink)}
+  .field__err.is-on{display:block}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:54px;padding:0 18px;
+    border-radius:14px;background:linear-gradient(180deg,#152A52,#0B1730);color:#fff;
+    font-size:16px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 12px 24px -14px rgba(11,23,48,.9);transition:transform .12s ease,opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:none}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+  .btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none;font-size:14px;min-height:48px}
+  .btn--green{background:linear-gradient(180deg,#12B37D,#0E9F6E)}
+  .form-note{margin-top:11px;font-size:11.5px;line-height:1.55;color:#8A96AB;word-break:keep-all}
+  .form-note b{color:#4B5872;font-weight:800}
+
+  .mode-note{
+    display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:12px;
+    background:var(--amber-bg);border:1px solid #F6DEB4;color:var(--amber-ink);font-size:12px;line-height:1.5;font-weight:600;
+  }
+  .mode-note b{font-weight:800}
+  .mode-note .ico{flex:0 0 auto}
+  .mode-note.is-live{background:var(--green-bg);border-color:#C8EBD8;color:var(--green-ink)}
+
+  /* ── 히스토리 ──────────────────────────── */
+  .hist{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .hist__head{display:flex;align-items:center;gap:8px;padding:14px 18px 12px;border-bottom:1px solid #F1F4FA}
+  .hist__t{font-size:13.5px;font-weight:800;color:var(--navy)}
+  .hist__t span{font-size:11.5px;font-weight:700;color:#8A96AB;margin-left:5px}
+  .hist__clear{margin-left:auto;font-size:11.5px;font-weight:700;color:#8A96AB;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D5DCE8;min-height:32px;padding:0 4px}
+  .hist__clear:hover{color:var(--navy)}
+  .hist__empty{padding:20px 18px;font-size:12.5px;line-height:1.6;color:#8A96AB}
+  .hist__list{list-style:none;padding:0;margin:0}
+  .hist__row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 18px;text-align:left;border-top:1px solid #F4F6FB}
+  .hist__list li:first-child .hist__row{border-top:0}
+  .hist__row:hover{background:#FAFCFF}
+  .hist__time{flex:0 0 auto;font-size:11px;font-weight:800;color:#98A3B6;letter-spacing:0}
+  .hist__kw{flex:1 1 auto;min-width:0}
+  .hist__kw b{display:block;font-size:14px;font-weight:800;color:var(--navy);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hist__kw span{display:block;font-size:11.5px;color:#8A96AB;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hist__go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#3D5885;background:#F1F5FC;border-radius:8px;padding:5px 9px}
+
+  /* ── 결과 화면 ─────────────────────────── */
+  .res{padding-top:18px}
+  .res-head{
+    position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;color:#fff;
+    background:radial-gradient(560px 260px at 92% -30%, rgba(16,185,129,.26), rgba(16,185,129,0) 70%),
+      radial-gradient(430px 220px at -8% 118%, rgba(59,130,246,.22), rgba(59,130,246,0) 70%),
+      linear-gradient(158deg,#132446 0%,#0B1730 62%,#091226 100%);
+    box-shadow:0 24px 50px -28px rgba(11,23,48,.75);
+  }
+  .res-head__k{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.10em;color:#9FB6DA}
+  .res-head h2{margin-top:9px;font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+  .res-head h2 .dash{color:rgba(255,255,255,.35);margin:0 2px}
+  .res-head__meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .res-head__meta span{font-size:11px;font-weight:700;color:#CBD8EA;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:3px 8px;border-radius:7px}
+  .res-head__target{margin-top:9px;font-size:11.5px;font-weight:600;line-height:1.5;color:#93A7C6;word-break:keep-all}
+  .res-head__target b{color:#E7EEFA;font-weight:800}
+  .res-banner{
+    margin-top:13px;display:flex;gap:8px;align-items:flex-start;
+    padding:10px 12px;border-radius:11px;background:rgba(255,193,77,.14);border:1px solid rgba(255,193,77,.42);
+    font-size:11.5px;line-height:1.5;font-weight:600;color:#FFE1B0;
+  }
+  .res-banner b{color:#FFD08A;font-weight:800}
+  .res-banner .ico{flex:0 0 auto}
+  .res-banner.is-live{background:rgba(16,185,129,.14);border-color:rgba(110,231,183,.42);color:#B9F3DA}
+  .res-banner.is-live b{color:#7CF0C8}
+
+  .sec{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:17px 16px 16px}
+  .sec__head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sec__no{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+  .sec__t{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .sec__tag{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:#71809A;background:#F1F4FA;border:1px solid #E7ECF5;padding:3px 7px;border-radius:6px}
+  .sec__tag.is-sample{color:var(--amber-ink);background:var(--amber-bg);border-color:#F6DEB4}
+  .sec__sub{margin-top:6px;font-size:12px;line-height:1.5;color:#8A96AB;word-break:keep-all}
+  .plat{display:flex;align-items:center;gap:7px;margin-top:14px}
+  .plat:first-of-type{margin-top:12px}
+  .plat__chip{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+  .plat--naver .plat__chip{background:#03C75A;box-shadow:0 0 0 3px rgba(3,199,90,.13)}
+  .plat--coupang .plat__chip{background:#F05A28;box-shadow:0 0 0 3px rgba(240,90,40,.12)}
+  .plat__t{font-size:12.5px;font-weight:800;color:#33415C;letter-spacing:-.01em}
+  .plat__n{margin-left:auto;font-size:11px;font-weight:700;color:#8A97AE}
+
+  /* 표 */
+  .tbl{margin-top:7px;border:1px solid #E9EEF7;border-radius:12px;overflow:hidden}
+  .tbl__row{display:grid;grid-template-columns:30px 1fr 62px 44px;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid #F1F4FA}
+  .tbl__row:first-child{border-top:0}
+  .tbl__head{background:#F8FAFD;padding:6px 10px}
+  .tbl__head span{font-size:10px;font-weight:800;color:#8A97AE;letter-spacing:.02em}
+  .tbl__head span:nth-child(3),.tbl__head span:nth-child(4){text-align:right}
+  .tbl__rk{font-size:12.5px;font-weight:800;color:#5A6883;letter-spacing:0}
+  .tbl__nm{min-width:0}
+  .tbl__nm b{display:block;font-size:12.5px;font-weight:800;color:#1F2A40;line-height:1.32;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tbl__nm span{display:block;font-size:10.5px;font-weight:600;color:#8A97AE;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tbl__rv{text-align:right;font-size:12px;font-weight:800;color:#33415C;letter-spacing:0}
+  .tbl__st{text-align:right;font-size:12px;font-weight:800;color:#6C7A94;letter-spacing:0}
+  .tbl__row.is-us{background:#F1F6FF;box-shadow:inset 3px 0 0 var(--green)}
+  .tbl__row.is-us .tbl__nm b{color:var(--navy)}
+  .tbl__row.is-us .tbl__rv,.tbl__row.is-us .tbl__st{color:var(--green-ink)}
+  .tbl__row.is-none{background:#FFFAF6}
+  .tbl__row.is-none .tbl__rk{color:var(--red-ink);font-size:10.5px}
+  .tbl__row.is-none .tbl__nm b{color:#8A2B12}
+  .us-chip{display:inline-block;margin-right:4px;font-size:9px;font-weight:800;color:#fff;background:var(--green);border-radius:4px;padding:1px 4px;vertical-align:1px}
+
+  /* 게이지 */
+  .gauge{margin-top:12px;padding:12px 13px 13px;border:1px solid #E9EEF7;border-radius:13px;background:#FCFDFF}
+  .gauge__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .gauge__k{font-size:11.5px;font-weight:800;color:#5A6883}
+  .gauge__v{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.1}
+  .gauge__v small{font-size:11px;font-weight:700;color:#8A97AE;margin-left:2px}
+  .track{position:relative;height:10px;border-radius:6px;background:#E9EEF7;margin-top:8px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:6px;min-width:0;background:linear-gradient(90deg,#1B3255,#0B1730);transition:width .5s ease}
+  .track--avg i{background:linear-gradient(90deg,#0E9F6E,#34D399)}
+  .track__mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0B1730;opacity:.35}
+  .gauge__foot{margin-top:6px;font-size:11px;font-weight:600;color:#8A97AE;letter-spacing:-.005em}
+
+  /* 블로그 가속도 */
+  .acc{margin-top:12px}
+  .acc__row{margin-top:10px}
+  .acc__row:first-child{margin-top:0}
+  .acc__k{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:800;color:#33415C}
+  .acc__k .acc__who{font-style:normal;font-size:10px;font-weight:800;color:#5A6883;background:#F1F4FA;border:1px solid #E7ECF5;border-radius:5px;padding:1px 5px}
+  .acc__row--us .acc__who{color:var(--green-ink);background:var(--green-bg);border-color:#C8EBD8}
+  .acc__k span{margin-left:auto;font-size:11px;font-weight:800;color:#3D5885;letter-spacing:0}
+  .acc__bars{margin-top:5px;display:grid;gap:4px}
+  .acc__bar{display:flex;align-items:center;gap:7px}
+  .acc__lab{flex:0 0 30px;font-size:10px;font-weight:800;color:#98A3B6;letter-spacing:0}
+  .acc__track{position:relative;flex:1 1 auto;height:9px;border-radius:5px;background:#E3E9F3;overflow:hidden}
+  .acc__track i{display:block;height:100%;border-radius:5px;min-width:4px;background:linear-gradient(90deg,#1B3255,#33415C)}
+  .acc__row--us .acc__track i{background:linear-gradient(90deg,#0E9F6E,#34D399)}
+  .acc__val{flex:0 0 52px;text-align:right;font-size:10.5px;font-weight:800;color:#5A6883;letter-spacing:0}
+  .acc__note{margin-top:11px;display:block;padding:9px 11px;border-radius:10px;background:#F6F9FE;border:1px solid #E7EEF9;font-size:11.5px;font-weight:600;color:#5A6883;line-height:1.55;word-break:keep-all}
+  .acc__note b{color:var(--navy);font-weight:800}
+
+  /* 병목·공략 */
+  .bottleneck{
+    margin-top:12px;border-radius:20px;padding:20px 18px 18px;color:#fff;
+    background:radial-gradient(520px 240px at 92% -20%, rgba(16,185,129,.22), rgba(16,185,129,0) 70%), linear-gradient(160deg,#132446 0%,#0B1730 70%,#091226 100%);
+    box-shadow:0 22px 46px -28px rgba(11,23,48,.8);
+  }
+  .bottleneck__k{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.10em;color:#8CA3C8}
+  .bottleneck__line{margin-top:9px;font-size:19px;line-height:1.42;font-weight:800;letter-spacing:-.03em;word-break:keep-all;color:#fff}
+  .bottleneck__line em{font-style:normal;color:#7CF0C8}
+  .bottleneck__pts{list-style:none;margin:15px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:9px}
+  .bottleneck__pts li{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.55;color:#D3DFEF;word-break:keep-all}
+  .bottleneck__pts li b{color:#fff;font-weight:800}
+  .bottleneck__pts .n{flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:50%;background:rgba(124,240,200,.16);border:1px solid rgba(124,240,200,.4);color:#7CF0C8;display:grid;place-items:center;font-size:10px;font-weight:800}
+  .bottleneck__foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#9FB6DA}
+  .bottleneck__foot b{color:#fff;font-weight:800}
+  .bottleneck__foot span{display:inline-block;word-break:keep-all}
+
+  /* 결과 하단 버튼 */
+  .actions{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:6px}
+  .actions .btn{min-height:50px;font-size:13.5px;border-radius:13px}
+  .actions .btn--wide{grid-column:1 / -1}
+  .actions.is-two{grid-template-columns:1fr 1fr}
+  .actions .btn--print{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+  .actions .btn--new{background:#fff;color:#5A6883;border:1.5px solid var(--line);box-shadow:none;font-weight:800}
+  .actions .btn--new span{font-weight:800;color:var(--navy)}
+  .req-copy{margin-top:4px}
+  .foot{margin:18px 0 26px;padding-top:14px;border-top:1px solid #E2E8F2;font-size:11px;line-height:1.7;color:#98A3B6;text-align:center}
+  .foot b{color:#4B5872;font-weight:800}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:90;
+    max-width:88vw;padding:11px 16px;border-radius:12px;background:rgba(11,23,48,.94);color:#fff;
+    font-size:12.5px;font-weight:700;line-height:1.4;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    box-shadow:0 16px 30px -16px rgba(0,0,0,.6);word-break:keep-all;
+  }
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  /* 로딩 */
+  .busy{margin-top:16px;padding:26px 18px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+  .busy__spin{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:3px solid #E6ECF5;border-top-color:var(--green);animation:spin .85s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .busy__t{font-size:14px;font-weight:800;color:var(--navy)}
+  .busy__s{margin-top:5px;font-size:12px;color:var(--muted)}
+
+  @media (min-width:560px){
+    .intro h1{font-size:31px}
+    .res-head{padding:26px 24px 22px}
+    .res-head h2{font-size:32px}
+    .sec{padding:20px 20px 19px}
+    .tbl__row{grid-template-columns:34px 1fr 78px 54px;gap:8px;padding:9px 12px}
+    .tbl__nm b{font-size:13px}
+    .actions{grid-template-columns:1fr 1fr 1fr}
+    .actions .btn--wide{grid-column:auto}
+  }
+  @media (min-width:760px){
+    .wrap{padding:0 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+
+  /* ── 인쇄 / PDF ───────────────────────── */
+  .print-only{display:none}
+  @media print{
+    @page{size:A4;margin:11mm 10mm}
+    html,body{background:#fff !important}
+    body{font-size:11pt}
+    .no-print{display:none !important}
+    .print-only{display:block !important}
+    .topbar{position:static;background:#fff;border:0;padding:0}
+    .wrap{max-width:none;padding:0}
+    .res{padding-top:0}
+    .print-head{display:flex !important;align-items:center;justify-content:space-between;gap:10px;padding-bottom:7px;margin-bottom:9px;border-bottom:1.5px solid #0B1730}
+    .print-head__l{font-size:9.5pt;font-weight:800;letter-spacing:.14em;color:#0B1730}
+    .print-head__r{font-size:8pt;font-weight:600;color:#5A6883}
+    .res-head,.bottleneck{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:12px;box-shadow:none;break-inside:avoid}
+    .res-head{padding:11px 14px 10px}
+    .res-head h2{font-size:17pt}
+    .res-head__meta span,.res-head__target{font-size:7.5pt}
+    .tbl__row{padding:3.5px 10px}
+    .tbl__nm b{font-size:9.5pt}
+    .tbl__nm span{font-size:7.5pt}
+    .tbl,.gauge{break-inside:avoid}
+    .sec--keep{break-inside:avoid}
+    .res-head__meta span{background:rgba(255,255,255,.10)}
+    .res-banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sec{border:1px solid #DCE3EE;border-radius:12px;box-shadow:none;padding:10px 12px 9px}
+    .sec__head,.sec__sub,.plat,.tbl__head,.gauge,.acc__row,.acc__note,.bottleneck__pts li{break-inside:avoid}
+    .plat{break-after:avoid}
+    .tbl__row{break-inside:avoid}
+    .sec + .sec{margin-top:9px}
+    .bottleneck{padding:13px 14px 11px}
+    .bottleneck__line{font-size:12pt;margin-top:6px}
+    .bottleneck__pts{margin-top:10px;padding-top:9px;gap:6px}
+    .bottleneck__pts li{font-size:8.8pt;line-height:1.45}
+    .bottleneck__foot{margin-top:9px;padding-top:8px;font-size:8pt}
+    .gauge{margin-top:8px;padding:8px 10px 9px}
+    .gauge__v{font-size:14pt}
+    .gauge__top+.track{margin-top:6px}
+    .gauge__foot{margin-top:4px;font-size:7.5pt}
+    .acc__row{margin-top:7px}
+    .acc__note{margin-top:8px;padding:7px 9px;font-size:8pt}
+    .print-foot{display:block !important;margin-top:9px;padding-top:7px;border-top:1px solid #DCE3EE;font-size:8pt;color:#5A6883;line-height:1.5}
+    a{text-decoration:none;color:inherit}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="wrap topbar__in">
+    <a class="brand" href="https://www.bwz.kr" target="_blank" rel="noopener">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="4" r="2.1" fill="#F87171"/>
+          <circle cx="9" cy="9" r="2.1" fill="#FBBF24"/>
+          <circle cx="9" cy="14" r="2.1" fill="#34D399"/>
+        </svg>
+      </span>
+      <span class="brand__txt">
+        <span class="brand__en">BUYWISE</span>
+        <span class="brand__ko">미팅 전용 · 내부 사용</span>
+      </span>
+    </a>
+    <span class="bar-chip" id="modeChip"><span class="dot" aria-hidden="true"></span><span id="modeChipTxt">예시 프리뷰</span></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 화면 1 · 입력 ============ -->
+  <section id="screenInput" aria-labelledby="inputTitle">
+    <div class="intro">
+      <h1 id="inputTitle">미팅 현장에서<br><em>브랜드 + 키워드</em> 바로 확인</h1>
+      <p>브랜드명과 키워드를 넣으면 경쟁사 실명 대조표 · 점유율 게이지 · 블로그 발행 가속도 · 병목 공략 포인트까지 한 화면에 정리됩니다. 횟수 제한 없이 계속 조회할 수 있습니다.</p>
+    </div>
+
+    <form class="form-card" id="meetingForm" novalidate>
+      <div class="field">
+        <label for="brandInput">브랜드명<span class="opt">선택</span></label>
+        <input class="input" id="brandInput" name="brand" type="text" autocomplete="organization" placeholder="예) 톤28" maxlength="40" enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="keywordInput">키워드<span class="req">필수</span></label>
+        <input class="input" id="keywordInput" name="keyword" type="text" autocomplete="off" placeholder="예) 펩타이드, 어성초토너" maxlength="60" enterkeyhint="go">
+        <p class="field__err" id="keywordErr">키워드를 한 개 적어 주세요. 예) 펩타이드</p>
+      </div>
+      <div class="field">
+        <label for="memoInput">미팅 메모<span class="opt">선택</span></label>
+        <textarea class="input" id="memoInput" name="memo" rows="2" maxlength="200" placeholder="예) 12월 광고 예산 300만 · 리뷰 체험단 문의"></textarea>
+      </div>
+      <div class="field">
+        <button class="btn" id="submitBtn" type="submit">분석 화면 열기</button>
+      </div>
+      <p class="form-note" id="formNote">Enter로 바로 열립니다. 조회 기록은 이 기기에만 저장됩니다.</p>
+
+      <div class="mode-note" id="modeNote">
+        <span class="ico" aria-hidden="true">⚙️</span>
+        <span id="modeNoteTxt"><b>실측 API 연결 전</b> — 지금은 예시 데이터로 화면 구조를 보여줍니다. 내부전산 API를 연결하면 입력한 브랜드·키워드의 실측값으로 바로 바뀝니다.</span>
+      </div>
+    </form>
+
+    <section class="hist" aria-labelledby="histTitle">
+      <div class="hist__head">
+        <h2 class="hist__t" id="histTitle">오늘 조회한 키워드 <span id="histCount">0건</span></h2>
+        <button class="hist__clear" id="histClear" type="button" hidden>기록 지우기</button>
+      </div>
+      <p class="hist__empty" id="histEmpty">아직 조회한 키워드가 없습니다. 미팅 중 조회한 브랜드·키워드가 여기에 시간순으로 쌓입니다.</p>
+      <ul class="hist__list" id="histList"></ul>
+    </section>
+  </section>
+
+  <!-- ============ 화면 2 · 결과 ============ -->
+  <section class="res" id="screenResult" hidden aria-labelledby="resTitle">
+    <div class="print-only print-head">
+      <span class="print-head__l">BUYWISE · 미팅 분석 리포트</span>
+      <span class="print-head__r" id="printMeta"></span>
+    </div>
+
+    <div class="res-head">
+      <span class="res-head__k">MEETING REPORT · 4가지 비교</span>
+      <h2 id="resTitle"></h2>
+      <div class="res-head__meta" id="resMeta"></div>
+      <p class="res-head__target" id="resTarget"></p>
+      <div class="res-banner" id="resBanner"></div>
+      <div class="res-banner is-live" id="resBannerLive" hidden></div>
+    </div>
+
+    <!-- ① 경쟁사 실명 대조 -->
+    <section class="sec" aria-labelledby="sec1T">
+      <div class="sec__head">
+        <span class="sec__no">1</span>
+        <h3 class="sec__t" id="sec1T">경쟁사 실명 대조표</h3>
+        <span class="sec__tag" id="sec1Tag">자연노출 상위 5</span>
+      </div>
+      <p class="sec__sub">광고를 뺀 자연노출 순위 그대로, 상품명·리뷰수·별점을 실명으로 비교합니다.</p>
+      <div class="plat plat--naver">
+        <span class="plat__chip" aria-hidden="true"></span><span class="plat__t">네이버 쇼핑</span>
+        <span class="plat__n" id="naverPlatNote"></span>
+      </div>
+      <div class="tbl" id="naverTable"></div>
+      <div class="plat plat--coupang">
+        <span class="plat__chip" aria-hidden="true"></span><span class="plat__t">쿠팡</span>
+        <span class="plat__n" id="coupangPlatNote"></span>
+      </div>
+      <div class="tbl" id="coupangTable"></div>
+    </section>
+
+    <!-- ② 점유율 & 평균 대비 게이지 -->
+    <section class="sec sec--keep" aria-labelledby="sec2T">
+      <div class="sec__head">
+        <span class="sec__no">2</span>
+        <h3 class="sec__t" id="sec2T">상위 10개 점유율 · 경쟁 평균 대비</h3>
+        <span class="sec__tag" id="sec2Tag">리뷰 기준</span>
+      </div>
+      <p class="sec__sub">상위 10개 리뷰 총량에서 우리가 차지하는 비중과, 상위 경쟁 평균(100%) 대비 위치입니다.</p>
+      <div id="gaugeWrap"></div>
+    </section>
+
+    <!-- ③ 블로그 발행 가속도 -->
+    <section class="sec" aria-labelledby="sec3T">
+      <div class="sec__head">
+        <span class="sec__no">3</span>
+        <h3 class="sec__t" id="sec3T">블로그 발행 가속도</h3>
+        <span class="sec__tag" id="sec3Tag">7일 vs 30일</span>
+      </div>
+      <p class="sec__sub" id="sec3Sub"></p>
+      <div class="acc" id="accWrap"></div>
+      <div class="acc__note" id="accNote"></div>
+    </section>
+
+    <!-- ④ 병목 + 공략 -->
+    <section class="bottleneck" aria-labelledby="sec4T">
+      <span class="bottleneck__k" id="sec4T">④ 병목 1줄 · 미팅 공략 포인트</span>
+      <p class="bottleneck__line" id="bottleneckLine"></p>
+      <ul class="bottleneck__pts" id="attackPoints"></ul>
+      <div class="bottleneck__foot">
+        <span><b>조범진 팀장</b> · <span class="num">010-2517-5140</span></span>
+        <span>카톡 mwmw5330 · www.bwz.kr</span>
+      </div>
+    </section>
+
+    <div class="print-only print-foot" id="printFoot"></div>
+
+    <div class="actions no-print req-copy" id="reqActions" hidden>
+      <button class="btn btn--wide" id="reqCopyBtn" type="button">분석 요청 문구 복사</button>
+    </div>
+    <div class="actions no-print" id="actions">
+      <button class="btn btn--green btn--wide" id="copyBtn" type="button">카톡 전달용 요약 복사</button>
+      <button class="btn btn--print" id="printBtn" type="button">결과 저장 / 인쇄</button>
+      <button class="btn btn--new" id="newBtn" type="button"><span>다른 키워드</span> 추가</button>
+    </div>
+
+    <p class="foot no-print" id="resFoot"></p>
+  </section>
+
+  <div class="busy" id="busyBox" hidden aria-live="polite">
+    <div class="busy__spin" aria-hidden="true"></div>
+    <p class="busy__t" id="busyTitle">분석 중…</p>
+    <p class="busy__s" id="busySub">잠시만 기다려 주세요.</p>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     0) 내부전산 API 연결 지점  ── 서정환님 내부전산 담당
+     ---------------------------------------------------------------------
+     아래 MEETING_API_ENDPOINT 에 분석 API 주소를 넣으면, 이 페이지는
+     입력값을 POST 로 보내고 돌아온 JSON 을 그대로 4개 섹션에 바인딩한다.
+     주소를 넣지 않으면( null ) 예시 프리뷰로 동작한다.
+
+       var MEETING_API_ENDPOINT = 'https://api.bwz.kr/meeting/analyze';
+
+     ── 요청 (POST · application/json)
+     {
+       "brand":   "톤28",            // 빈 문자열 가능
+       "keyword": "펩타이드",         // 필수
+       "memo":    "12월 예산 300만"   // 빈 문자열 가능
+     }
+
+     ── 응답 (200 · application/json) — 아래 4블록이면 화면이 전부 그려진다.
+     {
+       "ok": true,
+       "measured_at": "2026-12-02T10:30:00+09:00",
+       "brand": "톤28",
+       "keyword": "펩타이드",
+
+       "naver": {
+         "our_rank": 0,              // 자연노출 순위. 0 또는 null = 1페이지 미노출
+         "our_reviews": 0,
+         "our_rating": null,         // 예: 4.8
+         "top": [                    // 자연노출 상위 (최대 5개, 우리 상품 제외)
+           {"rank": 1, "brand": "에버콜라겐", "name": "뉴트리 에버콜라겐 타임비오틴업",
+            "reviews": 45000, "rating": 4.87}
+         ],
+         "top10_reviews_total": 123456,   // 상위 10개 리뷰 합계 (점유율 분모)
+         "avg_reviews": 12345,            // 상위 10개 산술평균 (우리 제외)
+         "avg_rating": 4.79
+       },
+
+       "coupang": {                       // naver 와 동일 구조
+         "our_rank": 0, "our_reviews": 0, "our_rating": null,
+         "top": [], "top10_reviews_total": 0, "avg_reviews": 0, "avg_rating": 0
+       },
+
+       "blog": {
+         "query": "톤28 펩타이드",          // "{브랜드명} {키워드}" 결합 검색어
+         "ours_30d": 22, "ours_7d": 4,     // 결합 검색 기준 발행 건수
+         "comp_30d": 626, "comp_7d": 145,  // 경쟁사 평균 발행 건수
+         "comp_count": 14                  // 평균 표본 브랜드 수
+       },
+
+       "insight": {                        // 생략 가능 — 없으면 페이지가 수치로 자동 생성
+         "bottleneck": "한 줄 병목",
+         "points": ["공략 포인트 1", "공략 포인트 2", "공략 포인트 3"],
+         "kakao": ["카톡 1줄", "카톡 2줄"]  // 생략 시 페이지가 자동 생성
+       }
+     }
+
+     ── 규칙
+     · 위 수치는 모두 '광고 제외 자연노출' 기준. 블로그는 반드시
+       "{브랜드명} {키워드}" 결합 검색 결과로 집계한다(브랜드 단독 검색 금지).
+     · 점유율·평균 대비 %·일평균·가속도는 응답에 없어도 페이지가 원수치로 계산한다.
+     · 실패(HTTP 4xx/5xx·타임아웃·JSON 아님) 시 화면은 오류를 띄우고
+       '예시 프리뷰로 보기' 를 제공한다.
+     ===================================================================== */
+  var MEETING_API_ENDPOINT = null;   // ← 내부전산 API 주소를 여기에 넣으면 즉시 실측 모드
+  var MEETING_API_TIMEOUT_MS = 12000;
+
+  var CONFIG = {
+    manager: '조범진 팀장',
+    phone: '010-2517-5140',
+    kakao: 'mwmw5330',
+    site: 'www.bwz.kr'
+  };
+
+  var HISTORY_KEY = 'bwz_meeting_history_v1';
+  var HISTORY_MAX = 60;
+
+  /* =====================================================================
+     1) 예시 데이터 (API 연결 전 프리뷰)
+     ---------------------------------------------------------------------
+     실측이 아니다. 화면 구조 검증용 예시 케이스(톤28 / 펩타이드)이며
+     화면 곳곳에 '예시' 로 표시된다. API 를 연결하면 쓰이지 않는다.
+     ===================================================================== */
+  var PREVIEW_CASE = {
+    brand: '톤28',
+    keyword: '펩타이드',
+    measuredAt: '2026-12-02T05:40:00+09:00',
+    naver: {
+      our_rank: 0,
+      our_reviews: 0,
+      our_rating: null,
+      top: [
+        { rank: 1, brand: '에버콜라겐', name: '뉴트리 에버콜라겐 타임비오틴업 3개월분', reviews: 45000, rating: 4.87 },
+        { rank: 2, brand: '주영엔에스', name: '모발 펩타이드 콜라겐 3270 4개', reviews: 7778, rating: 4.74 },
+        { rank: 3, brand: '더작', name: '저분자 콜라겐 비오틴 펩타이드 300달톤 60정', reviews: 12400, rating: 4.81 },
+        { rank: 4, brand: '뉴트리코어', name: 'WCS 콜라겐담다 저분자 콜라겐 펩타이드', reviews: 3150, rating: 4.79 },
+        { rank: 5, brand: '종근당건강', name: '올앳미 비타콜라겐 저분자 펩타이드 30포', reviews: 983, rating: 4.83 }
+      ],
+      top10_reviews_total: 120400,
+      avg_reviews: 12040,
+      avg_rating: 4.80
+    },
+    coupang: {
+      our_rank: 0,
+      our_reviews: 0,
+      our_rating: null,
+      top: [
+        { rank: 1, brand: '에버콜라겐', name: '타임비오틴업 6개월분', reviews: 41230, rating: 4.8 },
+        { rank: 2, brand: '주영엔에스', name: '모발 펩타이드 콜라겐 3270', reviews: 9840, rating: 4.7 },
+        { rank: 3, brand: '더작', name: '저분자 콜라겐 펩타이드 정 6개월', reviews: 5320, rating: 4.8 },
+        { rank: 4, brand: '종근당건강', name: '올앳미 비타콜라겐 30포', reviews: 2870, rating: 4.8 },
+        { rank: 5, brand: '뉴트리코어', name: '콜라겐담다 GT 30포', reviews: 1640, rating: 4.7 }
+      ],
+      top10_reviews_total: 70130,
+      avg_reviews: 7013,
+      avg_rating: 4.77
+    },
+    blog: {
+      query: '톤28 펩타이드',
+      ours_30d: 22, ours_7d: 4,
+      comp_30d: 626, comp_7d: 145,
+      comp_count: 14
+    }
+  };
+
+  /* =====================================================================
+     2) 유틸
+     ===================================================================== */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+    });
+  }
+  function num(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '0';
+    return n.toLocaleString('en-US');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) { return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function fmtTime(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fmtDateTime(d) { return fmtDate(d) + ' ' + fmtTime(d); }
+  function todayKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function pct(our, base) { return base > 0 ? (our / base) * 100 : 0; }
+  function pctTxt(v) {
+    if (!isFinite(v) || v <= 0) return '0%';
+    if (v < 1) return '1% 미만';
+    if (v < 10) return (Math.round(v * 10) / 10) + '%';
+    return Math.round(v) + '%';
+  }
+  function josa(word, withBatchim, withoutBatchim) {
+    var s = String(word == null ? '' : word);
+    if (!s.length) return withBatchim;
+    var ch = s.charCodeAt(s.length - 1);
+    if (ch < 0xAC00 || ch > 0xD7A3) return withoutBatchim;
+    return ((ch - 0xAC00) % 28) !== 0 ? withBatchim : withoutBatchim;
+  }
+  function withBrand(s, brand) {
+    /* 예시 문구의 '톤28' 을 입력 브랜드로 치환 */
+    if (!brand) return s;
+    return String(s).split('톤28').join(brand);
+  }
+
+  /* =====================================================================
+     3) 데이터 정규화 (API 응답 · 예시 모두 같은 모양으로)
+     ===================================================================== */
+  function pickPlatform(raw) {
+    raw = raw || {};
+    var top = Array.isArray(raw.top) ? raw.top.slice(0, 5).map(function (t, i) {
+      return {
+        rank: Number(t.rank) || (i + 1),
+        brand: String(t.brand || ''),
+        name: String(t.name || ''),
+        reviews: Math.max(0, Number(t.reviews) || 0),
+        rating: Number(t.rating) || 0
+      };
+    }) : [];
+    var total = Number(raw.top10_reviews_total) || 0;
+    if (!total) {
+      total = top.reduce(function (a, t) { return a + t.reviews; }, 0);
+    }
+    var avg = Number(raw.avg_reviews) || 0;
+    if (!avg && top.length) {
+      avg = Math.round(top.reduce(function (a, t) { return a + t.reviews; }, 0) / top.length);
+    }
+    return {
+      ourRank: Number(raw.our_rank) || 0,
+      ourReviews: Math.max(0, Number(raw.our_reviews) || 0),
+      ourRating: Number(raw.our_rating) || 0,
+      top: top,
+      total: total,
+      avg: avg,
+      avgRating: Number(raw.avg_rating) || 0
+    };
+  }
+
+  function normalize(raw, meta) {
+    raw = raw || {};
+    var blogRaw = raw.blog || {};
+    var brand = String(raw.brand != null ? raw.brand : meta.brand || '').trim();
+    var keyword = String(raw.keyword != null ? raw.keyword : meta.keyword || '').trim();
+    var d = {
+      source: meta.source,
+      brand: brand,
+      keyword: keyword,
+      memo: meta.memo || '',
+      measuredAt: raw.measured_at ? new Date(raw.measured_at) : new Date(),
+      naver: pickPlatform(raw.naver),
+      coupang: pickPlatform(raw.coupang),
+      blog: {
+        query: String(blogRaw.query || ((brand ? brand + ' ' : '') + keyword)).trim(),
+        ours30d: Math.max(0, Number(blogRaw.ours_30d) || 0),
+        ours7d: Math.max(0, Number(blogRaw.ours_7d) || 0),
+        comp30d: Math.max(0, Number(blogRaw.comp_30d) || 0),
+        comp7d: Math.max(0, Number(blogRaw.comp_7d) || 0),
+        compCount: Math.max(0, Number(blogRaw.comp_count) || 0)
+      }
+    };
+    if (isNaN(d.measuredAt.getTime())) d.measuredAt = new Date();
+    d.calc = compute(d);
+    d.insight = buildInsight(d, raw.insight);
+    return d;
+  }
+
+  function compute(d) {
+    var n = d.naver, c = d.coupang, b = d.blog;
+    return {
+      nShare: pct(n.ourReviews, n.total),
+      nVsAvg: pct(n.ourReviews, n.avg),
+      cShare: pct(c.ourReviews, c.total),
+      cVsAvg: pct(c.ourReviews, c.avg),
+      oursDaily30: b.ours30d / 30,
+      oursDaily7: b.ours7d / 7,
+      compDaily30: b.comp30d / 30,
+      compDaily7: b.comp7d / 7
+    };
+  }
+
+  /* =====================================================================
+     4) 병목 · 공략 포인트 (수치에서 자동 생성)
+     ===================================================================== */
+  function buildInsight(d, given) {
+    var n = d.naver, c = d.coupang, b = d.blog;
+    var c2 = d.calc;
+    var gaps = [];
+
+    function addGap(key, label, ratio, desc) {
+      gaps.push({ key: key, label: label, ratio: ratio, desc: desc });
+    }
+    if (n.avg > 0) {
+      addGap('naver', '네이버 쇼핑 리뷰',
+        n.ourRank ? n.ourReviews / n.avg : 0,
+        n.ourRank
+          ? ('네이버 쇼핑 ' + n.ourRank + '위 · 리뷰 ' + num(n.ourReviews) + '건 (상위 평균 ' + num(n.avg) + '건)')
+          : ('네이버 쇼핑 1페이지 미노출 · 상위 평균 리뷰 ' + num(n.avg) + '건'));
+    }
+    if (c.avg > 0) {
+      addGap('coupang', '쿠팡 리뷰',
+        c.ourRank ? c.ourReviews / c.avg : 0,
+        c.ourRank
+          ? ('쿠팡 ' + c.ourRank + '위 · 리뷰 ' + num(c.ourReviews) + '건 (상위 평균 ' + num(c.avg) + '건)')
+          : ('쿠팡 1페이지 미노출 · 상위 평균 리뷰 ' + num(c.avg) + '건'));
+    }
+    if (b.comp30d > 0) {
+      addGap('blog', '블로그 월 발행량', b.ours30d / b.comp30d,
+        '결합 검색 30일 ' + num(b.ours30d) + '건 vs 경쟁 평균 ' + num(b.comp30d) + '건');
+    }
+
+    gaps.sort(function (x, y) { return x.ratio - y.ratio; });
+    var worst = gaps[0] || { ratio: 0, label: '노출', desc: '' };
+
+    var bottleneck;
+    if (worst.ratio >= 1) {
+      bottleneck = '주요 지표가 경쟁 평균선을 넘었습니다 — <em>이제 유입 확대</em> 단계입니다.';
+    } else if (worst.key === 'naver' && !n.ourRank) {
+      bottleneck = '네이버 쇼핑 1페이지에 우리 상품이 없습니다 — <em>비교표에 오르지 못해</em> 클릭 전에 사라집니다.';
+    } else if (worst.key === 'coupang' && !c.ourRank) {
+      bottleneck = '쿠팡 1페이지 자연노출이 0건입니다 — <em>구매 직전 비교에서</em> 아예 빠져 있습니다.';
+    } else if (worst.key === 'blog') {
+      bottleneck = '블로그 결합 검색이 경쟁 평균의 <em>' + pctTxt(worst.ratio * 100) + '</em> — 검색 유입 자체가 얇습니다.';
+    } else {
+      bottleneck = worst.label + '이(가) 경쟁 평균의 <em>' + pctTxt(worst.ratio * 100) + '</em> 수준입니다.';
+    }
+
+    /* 공략 포인트 3줄 — 모든 문장은 위 수치에서만 만든다 */
+    var points = [];
+    var top1 = n.top[0] || c.top[0];
+    if (top1 && n.avg > 0) {
+      var gapRev = Math.max(0, n.avg - n.ourReviews);
+      var t1name = esc(top1.brand || top1.name);
+      points.push('네이버 쇼핑 1위 <b>' + t1name + '</b>' + josa(t1name, '이', '가') + ' 리뷰 <b>' + num(top1.reviews) +
+        '건 ★' + (top1.rating || '-') + '</b>입니다. 상위 10개 평균선은 <b>' + num(n.avg) + '건</b> — 지금 <b>' +
+        num(n.ourReviews) + '건</b>에서 최소 <b>' + num(gapRev) + '건</b>이 필요합니다.');
+    } else if (n.avg > 0) {
+      points.push('네이버 쇼핑 상위 평균 리뷰는 <b>' + num(n.avg) + '건</b>인데 우리는 <b>' +
+        num(n.ourReviews) + '건</b>입니다. 비교 표에 서려면 리뷰 물량이 먼저입니다.');
+    }
+
+    if (b.comp30d > 0) {
+      var deficit = Math.max(0, b.comp30d - b.ours30d);
+      var perDay = Math.max(1, Math.ceil(deficit / 30));
+      points.push('블로그 <b>' + esc(b.query) + '</b> 결합 검색은 30일 <b>' + num(b.ours30d) + '건</b> vs 경쟁 평균 <b>' +
+        num(b.comp30d) + '건</b> — 한 달에 <b>' + num(deficit) + '건</b>이 비어 있습니다. 하루 <b>' + perDay +
+        '건</b>꼴이라 단독 발행으로는 못 메우고, 체험단·배포로 채워야 합니다.');
+    }
+
+    if (c.avg > 0) {
+      points.push(c.ourRank
+        ? ('쿠팡은 <b>' + c.ourRank + '위</b>로 노출 중이지만 리뷰는 <b>' + num(c.ourReviews) + '건</b> — 상위 평균 <b>' +
+           num(c.avg) + '건</b>과 비교되면 전환에서 밀립니다.')
+        : ('쿠팡 1페이지 자연노출 <b>0건</b>. 상위 평균 리뷰 <b>' + num(c.avg) +
+           '건</b> 구간에 들지 못하면 광고를 켜도 새기만 합니다.'));
+    }
+
+    if (!points.length) points.push('입력한 키워드로 확인된 실측 항목이 아직 없습니다. 키워드를 바꿔 다시 조회해 주세요.');
+
+    var kakao = [];
+    kakao.push('네이버 쇼핑 상위10 평균 리뷰 ' + num(n.avg) + '건 vs 우리 ' + num(n.ourReviews) + '건 (' + pctTxt(c2.nVsAvg) + ')');
+    kakao.push('쿠팡 ' + (c.ourRank ? c.ourRank + '위' : '1페이지 미노출') + ' · 상위 평균 리뷰 ' + num(c.avg) + '건');
+    kakao.push('블로그 "' + b.query + '" 30일 ' + num(b.ours30d) + '건 vs 평균 ' + num(b.comp30d) + '건 (' + pctTxt(pct(b.ours30d, b.comp30d)) + ') · 7일 ' + num(b.ours7d) + '건');
+
+    if (given && typeof given === 'object') {
+      if (given.bottleneck) bottleneck = String(given.bottleneck);
+      if (Array.isArray(given.points) && given.points.length) {
+        points = given.points.slice(0, 3).map(function (s) { return String(s); });
+      }
+      if (Array.isArray(given.kakao) && given.kakao.length) {
+        kakao = given.kakao.slice(0, 4).map(function (s) { return String(s); });
+      }
+    }
+
+    return { bottleneck: bottleneck, points: points, kakao: kakao, worst: worst };
+  }
+
+  /* =====================================================================
+     5) 렌더 — 결과 화면
+     ===================================================================== */
+  var state = { data: null, busy: false };
+
+  function renderTable(el, platform, label) {
+    var rows = '';
+    rows += '<div class="tbl__row tbl__head"><span>#</span><span>브랜드 · 상품명</span><span>리뷰</span><span>별점</span></div>';
+    if (platform.ourRank) {
+      rows += '<div class="tbl__row is-us"><span class="tbl__rk">' + platform.ourRank + '</span>' +
+        '<span class="tbl__nm"><b><span class="us-chip">우리</span>' + esc(state.data.brand || '우리 상품') + '</b>' +
+        '<span>' + esc(label) + ' 자연노출</span></span>' +
+        '<span class="tbl__rv num">' + num(platform.ourReviews) + '</span>' +
+        '<span class="tbl__st num">' + (platform.ourRating ? '★' + platform.ourRating : '—') + '</span></div>';
+    }
+    platform.top.forEach(function (t) {
+      rows += '<div class="tbl__row">' +
+        '<span class="tbl__rk">' + t.rank + '</span>' +
+        '<span class="tbl__nm"><b>' + esc(t.brand || '—') + '</b><span>' + esc(t.name) + '</span></span>' +
+        '<span class="tbl__rv num">' + num(t.reviews) + '</span>' +
+        '<span class="tbl__st num">' + (t.rating ? '★' + t.rating : '—') + '</span>' +
+      '</div>';
+    });
+    if (!platform.ourRank) {
+      rows += '<div class="tbl__row is-none"><span class="tbl__rk">미노출</span>' +
+        '<span class="tbl__nm"><b>' + esc(state.data.brand || '우리 상품') + '</b><span>' + esc(label) + ' 1페이지 자연노출 없음</span></span>' +
+        '<span class="tbl__rv num">0</span><span class="tbl__st">—</span></div>';
+    }
+    el.innerHTML = rows;
+  }
+
+  function gaugeBlock(title, shareVal, vsAvgVal, ourReviews, avgReviews, totalReviews) {
+    var w1 = clamp(shareVal, 0, 100);
+    var w2 = clamp(vsAvgVal, 0, 100);
+    return '<div class="gauge">' +
+      '<div class="gauge__top"><span class="gauge__k">' + title + ' · 상위 10개 리뷰 점유율</span>' +
+      '<span class="gauge__v num">' + pctTxt(shareVal) + '</span></div>' +
+      '<div class="track"><i style="width:' + (shareVal > 0 ? Math.max(1.5, w1) : 0) + '%"></i></div>' +
+      '<div class="gauge__foot num">우리 ' + num(ourReviews) + '건 · 상위 10개 합계 ' + num(totalReviews) + '건</div>' +
+      '<div class="gauge__top" style="margin-top:11px"><span class="gauge__k">경쟁 평균 대비</span>' +
+      '<span class="gauge__v num">' + pctTxt(vsAvgVal) + '</span></div>' +
+      '<div class="track track--avg"><i style="width:' + (vsAvgVal > 0 ? Math.max(1.5, w2) : 0) + '%"></i>' +
+      '<span class="track__mark" style="left:calc(100% - 2px)"></span></div>' +
+      '<div class="gauge__foot num">우리 ' + num(ourReviews) + '건 · 경쟁 평균 ' + num(avgReviews) + '건 = 100%</div>' +
+    '</div>';
+  }
+
+  function renderResult() {
+    var d = state.data;
+    if (!d) return;
+    var isPreview = d.source === 'preview';
+
+    /* 헤더 */
+    $('resTitle').innerHTML = esc(d.brand || '브랜드 미입력') + '<span class="dash">·</span>' + esc(d.keyword);
+    $('resMeta').innerHTML =
+      '<span>' + esc(fmtDate(d.measuredAt)) + ' ' + esc(fmtTime(d.measuredAt)) + ' 조회</span>' +
+      '<span>' + (isPreview ? '예시 데이터' : '실측 데이터') + '</span>' +
+      (d.memo ? '<span>메모 ' + esc(d.memo.length > 24 ? d.memo.slice(0, 24) + '…' : d.memo) + '</span>' : '');
+    $('resTarget').innerHTML = '조회 대상 <b>' + esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + '</b>';
+
+    if (isPreview) {
+      $('resBanner').hidden = false;
+      $('resBannerLive').hidden = true;
+      $('resBanner').innerHTML = '<span class="ico" aria-hidden="true">⚑</span><span><b>예시 프리뷰</b> — 아래 수치는 톤28 / 펩타이드 예시 케이스입니다. 입력하신 <b>' +
+        esc(d.keyword) + '</b> 키워드의 실측값이 아닙니다. 내부전산 API 연결 후 실측값으로 바뀝니다.</span>';
+    } else {
+      $('resBanner').hidden = true;
+      $('resBannerLive').hidden = false;
+      $('resBannerLive').innerHTML = '<span class="ico" aria-hidden="true">✓</span><span><b>실측 데이터</b> — 광고 제외 자연노출 기준 · 블로그는 "' +
+        esc(d.blog.query) + '" 결합 검색 집계입니다.</span>';
+    }
+
+    /* ① 실명 대조표 */
+    renderTable($('naverTable'), d.naver, '네이버 쇼핑');
+    renderTable($('coupangTable'), d.coupang, '쿠팡');
+    $('naverPlatNote').textContent = d.naver.ourRank ? '우리 ' + d.naver.ourRank + '위' : '우리 미노출';
+    $('coupangPlatNote').textContent = d.coupang.ourRank ? '우리 ' + d.coupang.ourRank + '위' : '우리 미노출';
+    $('sec1Tag').textContent = '자연노출 상위 ' + Math.max(d.naver.top.length, d.coupang.top.length, 1);
+    if (isPreview) { $('sec1Tag').textContent += ' · 예시'; $('sec1Tag').classList.add('is-sample'); }
+
+    /* ② 게이지 */
+    $('gaugeWrap').innerHTML =
+      '<div class="plat plat--naver"><span class="plat__chip" aria-hidden="true"></span><span class="plat__t">네이버 쇼핑</span>' +
+      '<span class="plat__n">상위 10개 기준</span></div>' +
+      gaugeBlock('네이버 쇼핑', d.calc.nShare, d.calc.nVsAvg, d.naver.ourReviews, d.naver.avg, d.naver.total) +
+      '<div class="plat plat--coupang"><span class="plat__chip" aria-hidden="true"></span><span class="plat__t">쿠팡</span>' +
+      '<span class="plat__n">상위 10개 기준</span></div>' +
+      gaugeBlock('쿠팡', d.calc.cShare, d.calc.cVsAvg, d.coupang.ourReviews, d.coupang.avg, d.coupang.total);
+    if (isPreview) { $('sec2Tag').textContent = '리뷰 기준 · 예시'; $('sec2Tag').classList.add('is-sample'); }
+    else { $('sec2Tag').textContent = '리뷰 기준'; }
+
+    /* ③ 발행 가속도 */
+    var c2 = d.calc, b = d.blog;
+    $('sec3Sub').innerHTML = '"<b>' + esc(b.query) + '</b>" 결합 검색 기준 일평균 발행량입니다' +
+      (b.compCount ? ' (경쟁 ' + b.compCount + '곳 평균)' : '') + '.';
+    var maxV = Math.max(c2.oursDaily30, c2.oursDaily7, c2.compDaily30, c2.compDaily7, 0.1);
+    function bar(v) { return clamp((v / maxV) * 100, 0, 100); }
+    function row(label, d30, d7, isUs, accelNow) {
+      return '<div class="acc__row' + (isUs ? ' acc__row--us' : '') + '">' +
+        '<div class="acc__k">' + label + '<em class="acc__who">' + (isUs ? '우리' : '경쟁 평균') + '</em>' +
+        '<span>' + (accelNow > 0 ? '속도 ' + accelNow.toFixed(1) + '배' : '속도 —') + '</span></div>' +
+        '<div class="acc__bars">' +
+          '<div class="acc__bar"><span class="acc__lab">30일</span><span class="acc__track"><i style="width:' + Math.max(2, bar(d30)) + '%"></i></span><span class="acc__val num">' + d30.toFixed(1) + '건</span></div>' +
+          '<div class="acc__bar"><span class="acc__lab">7일</span><span class="acc__track"><i style="width:' + Math.max(2, bar(d7)) + '%"></i></span><span class="acc__val num">' + d7.toFixed(1) + '건</span></div>' +
+        '</div>' +
+      '</div>';
+    }
+    var accel = c2.oursDaily30 > 0 ? c2.oursDaily7 / c2.oursDaily30 : 0;
+    var compAccel = c2.compDaily30 > 0 ? c2.compDaily7 / c2.compDaily30 : 0;
+    $('accWrap').innerHTML = row('일평균 발행', c2.oursDaily30, c2.oursDaily7, true, accel) +
+      row('일평균 발행', c2.compDaily30, c2.compDaily7, false, compAccel);
+    var accelTxt = accel >= 1.15 ? '발행이 늘고 있습니다(' + accel.toFixed(1) + '배)'
+      : accel >= 0.85 ? '발행 속도가 유지되고 있습니다(' + accel.toFixed(1) + '배)'
+      : '최근 7일 발행이 30일 평균보다 느립니다(' + accel.toFixed(1) + '배)';
+    var ourShareOfComp = pct(c2.oursDaily30, c2.compDaily30);
+    $('accNote').innerHTML = '<b>30일 대비 7일 속도</b> · 우리 ' + accel.toFixed(1) + '배(' +
+      (accel >= 0.85 ? '유지·상승' : '둔화') + ') · 경쟁 평균 ' + compAccel.toFixed(1) + '배<br>' +
+      '<b>우리 일평균은 경쟁 평균의 ' + pctTxt(ourShareOfComp) + '</b> 수준입니다.';
+    if (isPreview) { $('sec3Tag').textContent = '7일 vs 30일 · 예시'; $('sec3Tag').classList.add('is-sample'); }
+    else { $('sec3Tag').textContent = '7일 vs 30일'; }
+
+    /* ④ 병목·공략 */
+    $('bottleneckLine').innerHTML = d.insight.bottleneck;
+    var pts = d.insight.points.map(function (p, i) {
+      return '<li><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + p + '</span></li>';
+    }).join('');
+    $('attackPoints').innerHTML = pts;
+
+    /* 복사 버튼 모드 */
+    if (isPreview) {
+      $('copyBtn').hidden = true;
+      $('reqActions').hidden = false;
+      $('actions').classList.add('is-two');
+    } else {
+      $('copyBtn').hidden = false;
+      $('reqActions').hidden = true;
+      $('actions').classList.remove('is-two');
+    }
+
+    $('resFoot').innerHTML = isPreview
+      ? '예시 프리뷰 · 내부전산 API 연결 전 화면입니다.<br>실측 연결 후 <b>' + esc(d.brand || '브랜드') + ' / ' + esc(d.keyword) + '</b> 값으로 자동 대체됩니다.'
+      : '실측 기준: 광고 제외 자연노출 상위 10개 · 블로그는 "' + esc(d.blog.query) + '" 결합 검색<br>측정 ' + esc(fmtDateTime(d.measuredAt));
+
+    $('printMeta').textContent = esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + ' · ' + esc(fmtDateTime(d.measuredAt)) + (isPreview ? ' · 예시 프리뷰' : ' · 실측');
+    $('printFoot').innerHTML = '주식회사 바이와이즈 · ' + esc(CONFIG.manager) + ' ' + esc(CONFIG.phone) + ' · 카톡 ' + esc(CONFIG.kakao) + ' · ' + esc(CONFIG.site) +
+      '<br>' + (isPreview
+        ? '예시 프리뷰(실측 아님) — 내부전산 API 연결 전 화면 구조 확인용'
+        : '광고 제외 자연노출 상위 10개 · 블로그 "' + esc(d.blog.query) + '" 결합 검색 · 경쟁 평균은 산술평균');
+  }
+
+  /* =====================================================================
+     6) 조회 실행 (API 또는 예시 프리뷰)
+     ===================================================================== */
+  function setBusy(on, title, sub) {
+    state.busy = !!on;
+    $('busyBox').hidden = !on;
+    if (on) {
+      $('busyTitle').textContent = title || '분석 중…';
+      $('busySub').textContent = sub || '잠시만 기다려 주세요.';
+    }
+  }
+
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('is-on');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.remove('is-on'); }, 2100);
+  }
+
+  function fetchApi(brand, keyword, memo) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, MEETING_API_TIMEOUT_MS);
+    return fetch(MEETING_API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ brand: brand, keyword: keyword, memo: memo }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (json) {
+      if (!json || json.ok === false) throw new Error((json && json.message) || '분석 응답 오류');
+      return json;
+    }).catch(function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function openResult(brand, keyword, memo) {
+    if (state.busy) return;
+    var entry = { brand: brand, keyword: keyword, memo: memo, at: new Date().toISOString() };
+    var showIt = function () {
+      setBusy(false);
+      $('screenInput').hidden = true;
+      $('screenResult').hidden = false;
+      renderResult();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      pushHistory(entry);
+      try { history.pushState({ bwz: 'result' }, ''); } catch (e) {}
+    };
+
+    if (!MEETING_API_ENDPOINT) {
+      state.data = normalize(PREVIEW_CASE, { source: 'preview', brand: brand, keyword: keyword, memo: memo });
+      showIt();
+      return;
+    }
+
+    setBusy(true, '실측 분석 중…', '네이버 쇼핑·쿠팡 자연노출과 블로그 발행량을 확인합니다.');
+    $('screenInput').hidden = true;
+    $('screenResult').hidden = true;
+    $('busyBox').scrollIntoView({ block: 'center' });
+
+    fetchApi(brand, keyword, memo).then(function (json) {
+      state.data = normalize(json, { source: 'api', brand: brand, keyword: keyword, memo: memo });
+      showIt();
+    }).catch(function (err) {
+      setBusy(false);
+      $('screenInput').hidden = false;
+      $('screenResult').hidden = true;
+      showToast('실측 분석에 실패했습니다 (' + (err && err.message ? err.message : '네트워크') + ')');
+      var note = $('modeNote');
+      note.classList.remove('is-live');
+      $('modeNoteTxt').innerHTML = '<b>실측 연결 오류</b> — 잠시 후 다시 시도하거나, 예시 프리뷰로 화면 구조를 확인할 수 있습니다. (' + esc(err && err.message ? err.message : '네트워크') + ')';
+    });
+  }
+
+  /* =====================================================================
+     7) 오늘 조회 히스토리 (localStorage · 잠금 없음)
+     ===================================================================== */
+  function readHistory() {
+    try {
+      var raw = window.localStorage.getItem(HISTORY_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function writeHistory(arr) {
+    try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, HISTORY_MAX))); } catch (e) {}
+  }
+  function pushHistory(entry) {
+    var arr = readHistory();
+    var key = (entry.brand || '').trim() + '|' + entry.keyword.trim();
+    arr = arr.filter(function (x) { return ((x.brand || '').trim() + '|' + x.keyword) !== key; });
+    arr.unshift(entry);
+    writeHistory(arr);
+    renderHistory();
+  }
+  function renderHistory() {
+    var arr = readHistory();
+    var today = todayKey(new Date());
+    var todays = arr.filter(function (x) { return x.at && todayKey(new Date(x.at)) === today; });
+    var list = $('histList');
+    var empty = $('histEmpty');
+    var clear = $('histClear');
+    $('histCount').textContent = todays.length + '건';
+    if (!todays.length) {
+      list.innerHTML = '';
+      list.hidden = true;
+      empty.hidden = false;
+      clear.hidden = arr.length === 0;
+      return;
+    }
+    empty.hidden = true;
+    list.hidden = false;
+    clear.hidden = false;
+    list.innerHTML = todays.map(function (x, i) {
+      var d = new Date(x.at);
+      return '<li><button class="hist__row" type="button" data-i="' + i + '">' +
+        '<span class="hist__time num">' + fmtTime(d) + '</span>' +
+        '<span class="hist__kw"><b>' + esc(x.brand || '브랜드 미입력') + ' · ' + esc(x.keyword) + '</b>' +
+        '<span>' + esc(x.memo || '메모 없음') + '</span></span>' +
+        '<span class="hist__go">다시 보기</span>' +
+      '</button></li>';
+    }).join('');
+    list.onclick = function (e) {
+      var t = e.target;
+      while (t && t !== list && !t.getAttribute('data-i')) t = t.parentNode;
+      if (!t || t === list) return;
+      var item = todays[Number(t.getAttribute('data-i'))];
+      if (!item) return;
+      $('brandInput').value = item.brand || '';
+      $('keywordInput').value = item.keyword || '';
+      $('memoInput').value = item.memo || '';
+      openResult(item.brand || '', item.keyword, item.memo || '');
+    };
+  }
+
+  /* =====================================================================
+     8) 복사 (카톡 요약 / 분석 요청 문구)
+     ===================================================================== */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(label + ' 복사했습니다');
+      }).catch(function () {
+        showToast(fallbackCopy(text) ? (label + ' 복사했습니다') : '복사에 실패했습니다');
+      });
+    } else {
+      showToast(fallbackCopy(text) ? (label + ' 복사했습니다') : '복사에 실패했습니다');
+    }
+  }
+
+  function kakaoText() {
+    var d = state.data;
+    if (!d) return '';
+    var lines = [];
+    lines.push('[바이와이즈 · ' + (d.brand || d.keyword) + ' 온라인 진단]');
+    d.insight.kakao.forEach(function (l) { lines.push('· ' + l); });
+    var blame = d.insight.bottleneck.replace(/<[^>]+>/g, '');
+    lines.push('· 병목: ' + blame);
+    lines.push('· 공략: ' + d.insight.points[0].replace(/<[^>]+>/g, ''));
+    lines.push(CONFIG.manager + ' · ' + CONFIG.phone + ' · 카톡 ' + CONFIG.kakao);
+    return lines.join('\n');
+  }
+
+  function requestText() {
+    var d = state.data;
+    var brand = $('brandInput').value.trim();
+    var keyword = $('keywordInput').value.trim();
+    var memo = $('memoInput').value.trim();
+    var lines = [];
+    lines.push('[바이와이즈_미팅분석요청] ' + (brand || '(브랜드 미입력)') + ' / ' + keyword);
+    if (memo) lines.push('메모: ' + memo);
+    lines.push('· 네이버 쇼핑: 광고 제외 자연노출 상위 10개 — 순위·리뷰수·별점 (우리 vs 경쟁 평균)');
+    lines.push('· 쿠팡: 광고 제외 자연노출 상위 10개 — 순위·리뷰수·별점');
+    lines.push('· 네이버 블로그: "' + (brand ? brand + ' ' : '') + keyword + '" 결합 검색 최근 30일·7일 발행량');
+    lines.push('· 경쟁사 실명 TOP 5 상품명까지');
+    if (d && d.source === 'preview') lines.push('(미팅 중 · 결과는 카톡으로 부탁드립니다)');
+    return lines.join('\n');
+  }
+
+  /* =====================================================================
+     9) 초기화 · 이벤트
+     ===================================================================== */
+  function setModeUi() {
+    var live = !!MEETING_API_ENDPOINT;
+    var chip = $('modeChip'), note = $('modeNote');
+    chip.classList.toggle('is-live', live);
+    $('modeChipTxt').textContent = live ? '실측 모드' : '예시 프리뷰';
+    note.classList.toggle('is-live', live);
+    $('modeNoteTxt').innerHTML = live
+      ? '<b>실측 모드</b> — 입력한 브랜드·키워드로 내부전산 API를 조회해 실제 수치를 보여줍니다.'
+      : '<b>실측 API 연결 전</b> — 지금은 예시 데이터로 화면 구조를 보여줍니다. 내부전산 API를 연결하면 입력한 브랜드·키워드의 실측값으로 바로 바뀝니다.';
+  }
+
+  function validateKeyword() {
+    var el = $('keywordInput'), err = $('keywordErr');
+    var ok = el.value.trim().length >= 1;
+    el.classList.toggle('has-error', !ok);
+    err.classList.toggle('is-on', !ok);
+    return ok;
+  }
+
+  function backToInput(keepBrand) {
+    $('screenResult').hidden = true;
+    $('screenInput').hidden = false;
+    if (!keepBrand) $('brandInput').value = '';
+    $('keywordInput').value = '';
+    $('memoInput').value = '';
+    $('keywordInput').classList.remove('has-error');
+    $('keywordErr').classList.remove('is-on');
+    renderHistory();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(function () { try { $('keywordInput').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+
+  /* ?brand=톤28&keyword=펩타이드 로 바로 열기 (미팅 중 링크 공유용) */
+  function autoOpenFromUrl() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return false; }
+    var brand = (q.get('brand') || '').trim();
+    var keyword = (q.get('keyword') || q.get('kw') || '').trim();
+    if (!keyword) return false;
+    $('brandInput').value = brand;
+    $('keywordInput').value = keyword;
+    $('memoInput').value = (q.get('memo') || '').trim();
+    openResult(brand, keyword, $('memoInput').value);
+    return true;
+  }
+
+  function init() {
+    setModeUi();
+    renderHistory();
+
+    $('meetingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validateKeyword()) {
+        $('keywordInput').focus();
+        return;
+      }
+      openResult($('brandInput').value.trim(), $('keywordInput').value.trim(), $('memoInput').value.trim());
+    });
+
+    $('keywordInput').addEventListener('input', function () {
+      $('keywordInput').classList.remove('has-error');
+      $('keywordErr').classList.remove('is-on');
+    });
+
+    $('histClear').addEventListener('click', function () {
+      try { window.localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+      renderHistory();
+      showToast('조회 기록을 지웠습니다');
+    });
+
+    $('copyBtn').addEventListener('click', function () { copyText(kakaoText(), '카톡 요약을'); });
+    $('reqCopyBtn').addEventListener('click', function () { copyText(requestText(), '분석 요청 문구를'); });
+    $('printBtn').addEventListener('click', function () { window.print(); });
+    $('newBtn').addEventListener('click', function () { backToInput(true); });
+
+    /* 브라우저 뒤로가기 = 입력 화면으로 */
+    window.addEventListener('popstate', function () {
+      if (!$('screenResult').hidden) backToInput(true);
+    });
+
+    autoOpenFromUrl();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 검수용 */
+  window.BWZ_MEETING = { version: '1.0', hasApi: function () { return !!MEETING_API_ENDPOINT; } };
+})();
+</script>
+</body>
+</html>
