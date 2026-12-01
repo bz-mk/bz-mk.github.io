@@ -883,16 +883,19 @@
     /* 헤더 */
     $('resTitle').innerHTML = esc(d.brand || '브랜드 미입력') + '<span class="dash">·</span>' + esc(d.keyword);
     $('resMeta').innerHTML =
-      '<span>' + esc(fmtDate(d.measuredAt)) + ' ' + esc(fmtTime(d.measuredAt)) + ' 조회</span>' +
+      '<span>' + esc(fmtDate(d.measuredAt)) + ' ' + esc(fmtTime(d.measuredAt)) + (isPreview ? ' 예시 기준' : ' 조회') + '</span>' +
       '<span>' + (isPreview ? '예시 데이터' : '실측 데이터') + '</span>' +
       (d.memo ? '<span>메모 ' + esc(d.memo.length > 24 ? d.memo.slice(0, 24) + '…' : d.memo) + '</span>' : '');
-    $('resTarget').innerHTML = '조회 대상 <b>' + esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + '</b>';
+    $('resTarget').innerHTML = isPreview
+      ? '아래 수치는 예시 케이스 <b>' + esc(d.example || (PREVIEW_CASE.brand + ' / ' + PREVIEW_CASE.keyword)) + '</b> 기준입니다'
+      : '조회 대상 <b>' + esc(d.brand || '(브랜드 미입력)') + ' / ' + esc(d.keyword) + '</b>';
 
     if (isPreview) {
       $('resBanner').hidden = false;
       $('resBannerLive').hidden = true;
-      $('resBanner').innerHTML = '<span class="ico" aria-hidden="true">⚑</span><span><b>예시 프리뷰</b> — 아래 수치는 톤28 / 펩타이드 예시 케이스입니다. 입력하신 <b>' +
-        esc(d.keyword) + '</b> 키워드의 실측값이 아닙니다. 내부전산 API 연결 후 실측값으로 바뀝니다.</span>';
+      $('resBanner').innerHTML = '<span class="ico" aria-hidden="true">⚑</span><span><b>예시 프리뷰</b> — 내부전산 API 연결 전이라 <b>' +
+        esc(d.example || '톤28 / 펩타이드') + '</b> 예시 수치로 화면을 채웁니다. <b>' + esc(d.brand || '브랜드') + ' / ' + esc(d.keyword) +
+        '</b> 의 실측값이 아니며, 연결 후 자동 대체됩니다.</span>';
     } else {
       $('resBanner').hidden = true;
       $('resBannerLive').hidden = false;
@@ -1033,7 +1036,18 @@
     };
 
     if (!MEETING_API_ENDPOINT) {
-      state.data = normalize(PREVIEW_CASE, { source: 'preview', brand: brand, keyword: keyword, memo: memo });
+      /* 예시 프리뷰: 제목·조회 대상은 입력값, 수치는 예시 케이스(톤28/펩타이드) */
+      var previewRaw = {
+        measured_at: PREVIEW_CASE.measuredAt,
+        brand: brand,
+        keyword: keyword,
+        naver: PREVIEW_CASE.naver,
+        coupang: PREVIEW_CASE.coupang,
+        blog: PREVIEW_CASE.blog
+      };
+      state.data = normalize(previewRaw, { source: 'preview', brand: brand, keyword: keyword, memo: memo });
+      state.data.example = PREVIEW_CASE.brand + ' / ' + PREVIEW_CASE.keyword;
+      state.data.exampleQuery = PREVIEW_CASE.blog.query;
       showIt();
       return;
     }
