@@ -284,6 +284,8 @@ const SUBMIT_ENDPOINT = "";
   function formatPhone(value) {
     var d = String(value).replace(/[^0-9]/g, '');
     if (!d) return '';
+    /* 자동완성으로 들어온 국가번호(+82) 제거 */
+    if (d.length >= 11 && d.slice(0, 2) === '82') d = '0' + d.slice(2);
     if (d.slice(0, 2) === '02') {
       d = d.slice(0, 10);
       if (d.length < 3) return d;
