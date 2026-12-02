@@ -252,17 +252,12 @@
 
 <script>
 /* =====================================================================
-   접수 전송 지점
+   접수 전송 지점 (FormSubmit AJAX)
    ---------------------------------------------------------------------
-   아래 SUBMIT_ENDPOINT 한 줄에 수신 주소를 넣으면, 이 페이지는 입력값을
-   POST(JSON) 로 보냅니다. 예: FormSubmit 수신 주소, 구글 시트 웹훅 주소.
-
-     const SUBMIT_ENDPOINT = "https://...";
-
-   지금은 비어 있으므로 전송하지 않고, 유효성 검사 후 곧바로 완료 화면으로
-   넘어갑니다. (전송 실패가 접수 화면을 막지 않습니다.)
+   입력값을 JSON 으로 POST 하고, 유효성 검사가 끝나면 전송 결과와 무관하게
+   곧바로 완료 화면으로 넘어갑니다. (전송 실패가 접수 화면을 막지 않습니다.)
    ===================================================================== */
-const SUBMIT_ENDPOINT = "";
+const SUBMIT_ENDPOINT = "https://formsubmit.co/ajax/magu@bwz.kr";
 
 (function () {
   'use strict';
@@ -401,11 +396,17 @@ const SUBMIT_ENDPOINT = "";
     var phone = formatPhone(phoneEl.value);
     phoneEl.value = phone;
 
+    var brand = brandEl.value.trim();
+    var keyword = keyEl.value.trim();
+
     var payload = {
-      brand: brandEl.value.trim(),
-      keyword: keyEl.value.trim(),
+      brand: brand,
+      keyword: keyword,
       phone: phone,
-      submitted_at: new Date().toISOString()
+      submitted_at: new Date().toISOString(),
+      _subject: '[NORIA_QR접수] ' + brand + ' / ' + keyword + ' / ' + phone,
+      _captcha: 'false',
+      _template: 'table'
     };
 
     sending = true;
@@ -415,10 +416,17 @@ const SUBMIT_ENDPOINT = "";
       try {
         fetch(SUBMIT_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload),
           keepalive: true
-        }).catch(function () { /* 접수 화면은 전송 결과와 무관하게 진행 */ });
+        }).then(function (res) {
+          return res.json().catch(function () { return null; });
+        }).then(function (body) {
+          if (body) console.log('[NORIA_QR접수] 전송 결과', body);
+        }).catch(function (err) {
+          /* 접수 화면은 전송 결과와 무관하게 진행 */
+          console.warn('[NORIA_QR접수] 전송 실패', err);
+        });
       } catch (_) {}
     }
 
