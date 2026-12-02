@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비교 분석 신청 | 바이와이즈</title>
+<meta name="theme-color" content="#0B1730">
+<meta name="description" content="브랜드명과 상품 키워드, 연락처 세 칸만 남겨 주세요. 담당자가 비교 분석 후 전달 드립니다. 주식회사 바이와이즈.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0B1730;
+    --navy-2:#142446;
+    --ink:#101A2E;
+    --muted:#5A6883;
+    --line:#E4E9F2;
+    --bg:#F4F7FB;
+    --green:#0E9F6E;
+    --green-ink:#046A47;
+    --green-bg:#E7F7EF;
+    --red:#D92D20;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 18px 40px -24px rgba(11,23,48,.30);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100dvh;
+    background:radial-gradient(760px 380px at 50% -170px, #E7EEFA 0%, rgba(231,238,250,0) 72%), var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  h1,h2,p{margin:0}
+  button{font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  a{color:inherit}
+  .wrap{width:100%;max-width:480px;margin:0 auto;padding:0 18px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ── 상단 바 ───────────────────────────── */
+  .topbar{padding:14px 0 6px}
+  .topbar__in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+  .brand__mark{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 14px -8px rgba(11,23,48,.85)}
+  .brand__txt{display:flex;flex-direction:column;line-height:1.16}
+  .brand__en{font-size:14.5px;font-weight:800;letter-spacing:.045em;color:var(--navy)}
+  .brand__ko{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .bar-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--green-ink);white-space:nowrap}
+  .bar-chip i{width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+
+  /* ── 히어로 ────────────────────────────── */
+  .hero{position:relative;overflow:hidden;margin:10px 0 14px;padding:22px 20px 20px;border-radius:22px;color:#fff;
+    background:radial-gradient(420px 200px at 92% -20%, rgba(16,185,129,.30), rgba(16,185,129,0) 72%),
+      linear-gradient(158deg,#132446 0%, #0B1730 62%, #091226 100%);
+    box-shadow:0 22px 44px -28px rgba(11,23,48,.75)}
+  .hero__kicker{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.17);font-size:11px;font-weight:700;color:#DFF6EC}
+  .hero h1{margin:11px 0 8px;font-size:24px;line-height:1.36;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+  .hero h1 em{font-style:normal;color:#5EEAD4}
+  .hero p{font-size:13px;line-height:1.66;color:#C3D1E7;word-break:keep-all}
+  .hero p b{color:#fff;font-weight:700}
+
+  /* ── 입력 카드 ─────────────────────────── */
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px 16px}
+  .card__title{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-bottom:2px}
+  .card__sub{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+
+  .field{margin-bottom:14px}
+  .field:last-of-type{margin-bottom:0}
+  .field__label{display:flex;align-items:baseline;gap:4px;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:7px}
+  .field__label .req{color:var(--green);font-weight:800;font-size:12px;line-height:1}
+  .field__hint{margin-left:auto;font-size:11px;font-weight:600;color:#8A97AC}
+
+  .input{display:block;width:100%;height:54px;padding:0 14px;border:1.5px solid #DDE4F0;border-radius:13px;background:#FAFBFE;color:var(--ink);
+    font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-.01em;-webkit-appearance:none;appearance:none;transition:border-color .15s, background .15s, box-shadow .15s}
+  .input::placeholder{color:#A7B2C4;font-weight:500}
+  .input:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3.5px rgba(11,23,48,.09)}
+  .input[aria-invalid="true"]{border-color:var(--red);background:#FFFAFA}
+  .input[aria-invalid="true"]:focus{box-shadow:0 0 0 3.5px rgba(217,45,32,.10)}
+  .input--tel{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+  .err{display:flex;align-items:flex-start;gap:5px;margin-top:6px;font-size:12px;font-weight:600;color:var(--red);line-height:1.45}
+  .err svg{flex:0 0 auto;margin-top:2px}
+
+  .submit{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:56px;margin-top:18px;border-radius:14px;
+    background:linear-gradient(180deg,#16294F 0%, #0B1730 100%);color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.015em;
+    box-shadow:0 14px 26px -16px rgba(11,23,48,.85);transition:transform .12s, box-shadow .18s}
+  .submit:active{transform:translateY(1px);box-shadow:0 8px 18px -14px rgba(11,23,48,.85)}
+  .submit:focus-visible{outline:3px solid rgba(94,234,212,.7);outline-offset:2px}
+  .submit svg{flex:0 0 auto}
+  .submit[disabled]{opacity:.65}
+
+  .note{display:flex;align-items:flex-start;gap:6px;margin:13px 2px 0;font-size:11.5px;line-height:1.55;color:#7B889D;word-break:keep-all}
+  .note svg{flex:0 0 auto;margin-top:2px}
+  .note b{color:#55637B;font-weight:700}
+
+  /* ── 완료 화면 ─────────────────────────── */
+  .done{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 20px 22px;text-align:center;margin-top:16px}
+  .done__icon{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;background:var(--green-bg);display:grid;place-items:center}
+  .done__icon span{width:40px;height:40px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 16px -8px rgba(14,159,110,.9)}
+  .done h2{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--navy);word-break:keep-all}
+  .done__msg{margin:9px auto 0;max-width:19em;font-size:14.5px;line-height:1.65;font-weight:600;color:#3B4A63;word-break:keep-all}
+  .done__summary{margin:20px 0 0;padding:14px 14px;border-radius:14px;background:#F7F9FC;border:1px solid #EAEFF7;text-align:left}
+  .done__summary dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;font-size:13px;line-height:1.5}
+  .done__summary dt{color:var(--muted);font-weight:600;white-space:nowrap}
+  .done__summary dd{margin:0;color:var(--ink);font-weight:700;word-break:break-all}
+  .again{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:50px;margin-top:18px;border-radius:13px;
+    border:1.5px solid #D9E1EE;background:#fff;color:var(--navy);font-size:14.5px;font-weight:700;transition:background .15s}
+  .again:active{background:#F3F6FB}
+  .again:focus-visible{outline:3px solid rgba(11,23,48,.2);outline-offset:2px}
+
+  .foot{margin-top:22px;text-align:center;font-size:11px;color:#93A0B3;line-height:1.7}
+  .foot a{color:#7B889D;text-decoration:underline;text-underline-offset:2px}
+
+  @media (min-width:420px){
+    .hero h1{font-size:26px}
+    .card{padding:20px 18px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="https://www.bwz.kr" target="_blank" rel="noopener">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="4" r="2.1" fill="#F87171"/>
+          <circle cx="9" cy="9" r="2.1" fill="#FBBF24"/>
+          <circle cx="9" cy="14" r="2.1" fill="#34D399"/>
+        </svg>
+      </span>
+      <span class="brand__txt">
+        <span class="brand__en">BUYWISE</span>
+        <span class="brand__ko">주식회사 바이와이즈</span>
+      </span>
+    </a>
+    <span class="bar-chip"><i aria-hidden="true"></i>무료 비교 분석</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 접수 화면 ============ -->
+  <section id="screenForm" aria-labelledby="formTitle">
+    <div class="hero">
+      <span class="hero__kicker">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M6 1.2v9.6M1.2 6h9.6" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        전단 QR 접수
+      </span>
+      <h1>브랜드명과 <em>키워드</em>만<br>남겨 주세요.</h1>
+      <p>세 칸이면 끝납니다. <b>담당자가 직접 확인한 비교 분석</b>을 정리해 전달 드립니다.</p>
+    </div>
+
+    <form class="card" id="leadForm" novalidate>
+      <p class="card__title" id="formTitle">신청 정보</p>
+      <p class="card__sub">세 항목 모두 적어 주시면 바로 접수됩니다.</p>
+
+      <div class="field">
+        <label class="field__label" for="brand">
+          브랜드명 <span class="req" aria-hidden="true">●</span><span class="field__hint">필수</span>
+        </label>
+        <input class="input" id="brand" name="brand" type="text" inputmode="text" autocomplete="organization"
+               placeholder="브랜드명을 입력해 주세요" maxlength="40" enterkeyhint="next"
+               aria-describedby="brandErr" required>
+        <p class="err" id="brandErr" hidden>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.1" stroke="#D92D20" stroke-width="1.2"/><path d="M6 3.3v3.2" stroke="#D92D20" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="8.6" r=".7" fill="#D92D20"/></svg>
+          <span>브랜드명을 입력해 주세요.</span>
+        </p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="keyword">
+          상품 키워드 <span class="req" aria-hidden="true">●</span><span class="field__hint">필수</span>
+        </label>
+        <input class="input" id="keyword" name="keyword" type="text" inputmode="text"
+               placeholder="예: 원목 수납장" maxlength="60" enterkeyhint="next"
+               aria-describedby="keywordErr" required>
+        <p class="err" id="keywordErr" hidden>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.1" stroke="#D92D20" stroke-width="1.2"/><path d="M6 3.3v3.2" stroke="#D92D20" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="8.6" r=".7" fill="#D92D20"/></svg>
+          <span>상품 키워드를 입력해 주세요.</span>
+        </p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="phone">
+          연락처 <span class="req" aria-hidden="true">●</span><span class="field__hint">필수</span>
+        </label>
+        <input class="input input--tel" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+               placeholder="010-0000-0000" maxlength="13" enterkeyhint="done"
+               aria-describedby="phoneErr" required>
+        <p class="err" id="phoneErr" hidden>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.1" stroke="#D92D20" stroke-width="1.2"/><path d="M6 3.3v3.2" stroke="#D92D20" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="8.6" r=".7" fill="#D92D20"/></svg>
+          <span>연락 가능한 휴대폰 번호를 입력해 주세요.</span>
+        </p>
+      </div>
+
+      <button class="submit" id="submitBtn" type="submit">
+        비교 분석 신청하기
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h9.4M8.8 4.2 12.6 8l-3.8 3.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <p class="note">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.1 10.6 3v3.1c0 2.5-1.9 4.2-4.6 4.8C3.3 10.3 1.4 8.6 1.4 6.1V3L6 1.1Z" stroke="#9AA6B8" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        <span><b>입력한 정보는 비교 분석 안내에만 사용</b>하고, 다른 목적으로 쓰지 않습니다.</span>
+      </p>
+    </form>
+  </section>
+
+  <!-- ============ 완료 화면 ============ -->
+  <section id="screenDone" hidden aria-labelledby="doneTitle">
+    <div class="done">
+      <div class="done__icon" aria-hidden="true">
+        <span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4.6 10.4 8.2 14l7.2-7.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <h2 id="doneTitle">접수되었습니다</h2>
+      <p class="done__msg">감사합니다. 담당자가 비교 분석 후 전달 드립니다.</p>
+
+      <div class="done__summary">
+        <dl>
+          <dt>브랜드명</dt><dd id="sumBrand">–</dd>
+          <dt>상품 키워드</dt><dd id="sumKeyword">–</dd>
+          <dt>연락처</dt><dd id="sumPhone">–</dd>
+        </dl>
+      </div>
+
+      <button class="again" id="againBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13 8a5 5 0 1 1-1.6-3.7" stroke="#0B1730" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M13.2 1.9v3.3h-3.3" stroke="#0B1730" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        다시 입력하기
+      </button>
+    </div>
+  </section>
+
+  <p class="foot">주식회사 바이와이즈 · <a href="https://www.bwz.kr" target="_blank" rel="noopener">bwz.kr</a></p>
+</main>
+
+<script>
+/* =====================================================================
+   접수 전송 지점
+   ---------------------------------------------------------------------
+   아래 SUBMIT_ENDPOINT 한 줄에 수신 주소를 넣으면, 이 페이지는 입력값을
+   POST(JSON) 로 보냅니다. 예: FormSubmit 수신 주소, 구글 시트 웹훅 주소.
+
+     const SUBMIT_ENDPOINT = "https://...";
+
+   지금은 비어 있으므로 전송하지 않고, 유효성 검사 후 곧바로 완료 화면으로
+   넘어갑니다. (전송 실패가 접수 화면을 막지 않습니다.)
+   ===================================================================== */
+const SUBMIT_ENDPOINT = "";
+
+(function () {
+  'use strict';
+
+  var form     = document.getElementById('leadForm');
+  var screenIn = document.getElementById('screenForm');
+  var screenOk = document.getElementById('screenDone');
+  var submitBtn= document.getElementById('submitBtn');
+  var brandEl  = document.getElementById('brand');
+  var keyEl    = document.getElementById('keyword');
+  var phoneEl  = document.getElementById('phone');
+  var sending  = false;
+
+  /* ---------- 휴대폰 번호 자동 하이픈 ---------- */
+  function formatPhone(value) {
+    var d = String(value).replace(/[^0-9]/g, '');
+    if (!d) return '';
+    if (d.slice(0, 2) === '02') {
+      d = d.slice(0, 10);
+      if (d.length < 3) return d;
+      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+    }
+    d = d.slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+
+  function onPhoneInput(e) {
+    var el = e.target;
+    var caret = el.selectionStart == null ? el.value.length : el.selectionStart;
+    var digitsBefore = el.value.slice(0, caret).replace(/[^0-9]/g, '').length;
+
+    var next = formatPhone(el.value);
+    if (next === el.value) return;
+
+    el.value = next;
+
+    var idx = 0, seen = 0;
+    while (idx < next.length && seen < digitsBefore) {
+      if (/[0-9]/.test(next.charAt(idx))) seen++;
+      idx++;
+    }
+    try { el.setSelectionRange(idx, idx); } catch (_) {}
+  }
+
+  phoneEl.addEventListener('input', onPhoneInput);
+  phoneEl.addEventListener('blur', function () {
+    phoneEl.value = formatPhone(phoneEl.value);
+  });
+
+  /* ---------- 유효성 ---------- */
+  function digits(v) { return String(v).replace(/[^0-9]/g, ''); }
+
+  function phoneOk(v) {
+    var d = digits(v);
+    if (d.length < 9 || d.length > 11) return false;
+    if (d.charAt(0) !== '0') return false;
+    return true;
+  }
+
+  function setError(input, errEl, on, message) {
+    if (on) {
+      if (message) {
+        var span = errEl.querySelector('span');
+        if (span) span.textContent = message;
+      }
+      input.setAttribute('aria-invalid', 'true');
+      errEl.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      errEl.hidden = true;
+    }
+  }
+
+  function validate(show) {
+    var firstBad = null;
+
+    var brandBad = brandEl.value.trim().length === 0;
+    if (show) setError(brandEl, document.getElementById('brandErr'), brandBad, brandBad ? '브랜드명을 입력해 주세요.' : '');
+
+    var keyBad = keyEl.value.trim().length === 0;
+    if (show) setError(keyEl, document.getElementById('keywordErr'), keyBad, keyBad ? '상품 키워드를 입력해 주세요.' : '');
+
+    var phoneBad = !phoneOk(phoneEl.value);
+    if (show) setError(phoneEl, document.getElementById('phoneErr'), phoneBad,
+      phoneBad ? (digits(phoneEl.value).length === 0 ? '연락처를 입력해 주세요.' : '번호를 다시 확인해 주세요. (예: 010-1234-5678)') : '');
+
+    if (brandBad) firstBad = firstBad || brandEl;
+    if (keyBad)   firstBad = firstBad || keyEl;
+    if (phoneBad) firstBad = firstBad || phoneEl;
+
+    if (firstBad) { try { firstBad.focus(); } catch (_) {} }
+    return !firstBad;
+  }
+
+  [brandEl, keyEl, phoneEl].forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') {
+        var map = { brand: 'brandErr', keyword: 'keywordErr', phone: 'phoneErr' };
+        var bad = el === brandEl ? el.value.trim().length === 0
+                : el === keyEl   ? el.value.trim().length === 0
+                : !phoneOk(el.value);
+        if (!bad) setError(el, document.getElementById(map[el.id]), false);
+      }
+    });
+  });
+
+  /* ---------- 완료 화면 ---------- */
+  function showDone(data) {
+    document.getElementById('sumBrand').textContent   = data.brand || '–';
+    document.getElementById('sumKeyword').textContent = data.keyword || '–';
+    document.getElementById('sumPhone').textContent   = data.phone || '–';
+
+    screenIn.hidden = true;
+    screenOk.hidden = false;
+
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) { window.scrollTo(0, 0); }
+
+    var title = document.getElementById('doneTitle');
+    title.setAttribute('tabindex', '-1');
+    try { title.focus({ preventScroll: true }); } catch (_) {}
+  }
+
+  /* ---------- 전송 ---------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    if (!validate(true)) return;
+
+    var phone = formatPhone(phoneEl.value);
+    phoneEl.value = phone;
+
+    var payload = {
+      brand: brandEl.value.trim(),
+      keyword: keyEl.value.trim(),
+      phone: phone,
+      submitted_at: new Date().toISOString()
+    };
+
+    sending = true;
+    submitBtn.disabled = true;
+
+    if (SUBMIT_ENDPOINT) {
+      try {
+        fetch(SUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function () { /* 접수 화면은 전송 결과와 무관하게 진행 */ });
+      } catch (_) {}
+    }
+
+    showDone(payload);
+
+    sending = false;
+    submitBtn.disabled = false;
+  });
+
+  /* ---------- 다시 입력하기 ---------- */
+  document.getElementById('againBtn').addEventListener('click', function () {
+    form.reset();
+    [brandEl, keyEl, phoneEl].forEach(function (el) {
+      el.removeAttribute('aria-invalid');
+      var map = { brand: 'brandErr', keyword: 'keywordErr', phone: 'phoneErr' };
+      document.getElementById(map[el.id]).hidden = true;
+    });
+
+    screenOk.hidden = true;
+    screenIn.hidden = false;
+
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) { window.scrollTo(0, 0); }
+    try { brandEl.focus({ preventScroll: true }); } catch (_) {}
+  });
+
+  /* ---------- 엔터로 다음 칸 이동 ---------- */
+  brandEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); keyEl.focus(); }
+  });
+  keyEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); phoneEl.focus(); }
+  });
+})();
+</script>
+</body>
+</html>
